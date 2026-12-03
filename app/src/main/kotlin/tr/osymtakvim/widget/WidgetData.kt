@@ -16,20 +16,26 @@ data class WidgetRow(val name: String, val detail: String, val days: String, val
 
 data class Countdown(val name: String, val label: String, val days: Long, val date: String)
 
-/** Widget'ların ortak verisi. Takip edilen sınav yoksa tüm sınavlar kullanılır. */
+/**
+ * Widget'ların ortak verisi. Öncelik sırası:
+ * 1) Widget eklenirken seçilen sınavlar, 2) ★ ile takip edilenler, 3) tüm sınavlar.
+ */
 object WidgetData {
 
     private fun shortName(exam: Exam): String = exam.name.replace(Regex("^\\d{4}-"), "")
 
-    private fun pool(context: Context): List<Exam> {
-        val favorites = Favorites.ids(context)
+    private fun pool(context: Context, selected: Set<String>?): List<Exam> {
         val exams = ExamRepository.catalog(context).exams
+        if (!selected.isNullOrEmpty()) {
+            exams.filter { it.id in selected }.takeIf { it.isNotEmpty() }?.let { return it }
+        }
+        val favorites = Favorites.ids(context)
         return exams.filter { it.id in favorites }.ifEmpty { exams }
     }
 
     /** Sıradaki olayı en yakın takip edilen sınavlar. */
-    fun upcoming(context: Context, today: LocalDate, limit: Int): List<WidgetRow> =
-        pool(context)
+    fun upcoming(context: Context, today: LocalDate, limit: Int, selected: Set<String>?): List<WidgetRow> =
+        pool(context, selected)
             .mapNotNull { exam -> ExamStatus.nextEvent(exam, today)?.let { exam to it } }
             .sortedBy { it.second.date }
             .take(limit)
@@ -43,8 +49,8 @@ object WidgetData {
     )
 
     /** En yakın takip edilen sınavın sınav gününe geri sayım. */
-    fun countdown(context: Context, today: LocalDate): Countdown? =
-        pool(context)
+    fun countdown(context: Context, today: LocalDate, selected: Set<String>?): Countdown? =
+        pool(context, selected)
             .mapNotNull { exam -> exam.examDates.firstOrNull { !it.isBefore(today) }?.let { exam to it } }
             .minByOrNull { it.second }
             ?.let { (exam, date) ->

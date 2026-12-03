@@ -12,6 +12,7 @@ import androidx.glance.LocalSize
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
@@ -32,6 +33,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import tr.osymtakvim.MainActivity
+import tr.osymtakvim.data.WidgetSelections
 import java.time.LocalDate
 
 private val SMALL = DpSize(110.dp, 60.dp)
@@ -49,12 +51,13 @@ class UpcomingWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM, TALL))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val all = WidgetData.upcoming(context, LocalDate.now(), limit = 5)
+        val selected = WidgetSelections.get(context, GlanceAppWidgetManager(context).getAppWidgetId(id))
+        val all = WidgetData.upcoming(context, LocalDate.now(), limit = 5, selected = selected)
         provideContent {
             GlanceTheme {
                 val size = LocalSize.current
                 val rows = all.take(rowsFor(size.height.value))
-                WidgetFrame(title = "Yaklaşanlar") {
+                WidgetFrame(title = if (selected == null) "★ Takip ettiklerim" else "Seçtiğin sınavlar") {
                     if (rows.isEmpty()) EmptyText("Yaklaşan sınav yok")
                     rows.forEach { RowItem(it, compact = size.width < 180.dp) }
                 }
@@ -65,6 +68,11 @@ class UpcomingWidget : GlanceAppWidget() {
 
 class UpcomingWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = UpcomingWidget()
+
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        super.onDeleted(context, appWidgetIds)
+        WidgetSelections.remove(context, appWidgetIds)
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -75,7 +83,8 @@ class CountdownWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val c = WidgetData.countdown(context, LocalDate.now())
+        val selected = WidgetSelections.get(context, GlanceAppWidgetManager(context).getAppWidgetId(id))
+        val c = WidgetData.countdown(context, LocalDate.now(), selected)
         provideContent {
             GlanceTheme {
                 Box(
@@ -131,6 +140,11 @@ class CountdownWidget : GlanceAppWidget() {
 
 class CountdownWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = CountdownWidget()
+
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        super.onDeleted(context, appWidgetIds)
+        WidgetSelections.remove(context, appWidgetIds)
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -162,6 +176,11 @@ class OpenApplicationsWidget : GlanceAppWidget() {
 
 class OpenApplicationsWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = OpenApplicationsWidget()
+
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        super.onDeleted(context, appWidgetIds)
+        WidgetSelections.remove(context, appWidgetIds)
+    }
 }
 
 // ---------------------------------------------------------------------------

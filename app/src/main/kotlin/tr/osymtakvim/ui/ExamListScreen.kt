@@ -431,7 +431,7 @@ private fun CalendarButton(exam: Exam, today: LocalDate) {
                         context.addToCalendar(
                             title = "${exam.name}: $label",
                             date = date,
-                            description = "ÖSYM Takvim uygulamasından eklendi. ${Links.examPage(exam)}",
+                            description = "${context.getString(tr.osymtakvim.R.string.app_name)} uygulamasından eklendi. ${Links.examPage(exam)}",
                         )
                     },
                 )
