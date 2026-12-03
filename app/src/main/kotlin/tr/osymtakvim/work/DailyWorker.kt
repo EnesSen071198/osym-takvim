@@ -9,7 +9,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import androidx.glance.appwidget.updateAll
+import tr.osymtakvim.widget.refreshAllWidgets
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
@@ -21,7 +21,6 @@ import tr.osymtakvim.R
 import tr.osymtakvim.core.Reminders
 import tr.osymtakvim.data.ExamRepository
 import tr.osymtakvim.data.Favorites
-import tr.osymtakvim.widget.ExamWidget
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -33,7 +32,7 @@ class DailyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
 
     override suspend fun doWork(): Result {
         val ctx = applicationContext
-        ExamWidget().updateAll(ctx)
+        refreshAllWidgets(ctx)
 
         val today = LocalDate.now()
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

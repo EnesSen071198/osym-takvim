@@ -58,4 +58,17 @@ class ExamStatusTest {
             e.result?.let { assertTrue("${e.id}: sonuç sınavdan sonra", !it.isBefore(e.lastExamDate)) }
         }
     }
+
+    @Test fun timelineStepsAndLinks() {
+        assertEquals(0, ExamStatus.phase(yds, d("2027-02-05")).step())
+        assertEquals(1, ExamStatus.phase(yds, d("2027-03-01")).step())
+        assertEquals(2, ExamStatus.phase(yds, d("2027-04-01")).step())
+        assertEquals(3, ExamStatus.phase(yds, d("2027-05-01")).step())
+        assertEquals(Links.OSYM_HOME, Links.examPage(yds))
+    }
+
+    @Test fun turkishDateFormatting() {
+        assertEquals("Mart 2027", d("2027-03-28").monthYear())
+        assertEquals("28 Mart 2027", d("2027-03-28").tr())
+    }
 }

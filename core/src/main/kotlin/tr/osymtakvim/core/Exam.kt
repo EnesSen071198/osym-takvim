@@ -17,11 +17,13 @@ data class ExamDto(
     val sonuc: String? = null,
     val not: String? = null,
     val etiket: List<String> = emptyList(),
+    val link: String? = null,
 )
 
 @Serializable
 data class CatalogDto(
     val kaynak: String,
+    val kaynakUrl: String? = null,
     val guncelleme: String,
     val sinavlar: List<ExamDto>,
 )
@@ -38,6 +40,8 @@ data class Exam(
     val result: LocalDate?,
     val note: String?,
     val tags: Set<String>,
+    /** Sınava özel ÖSYM sayfası; yoksa ÖSYM ana sayfası kullanılır. */
+    val link: String? = null,
 ) {
     val firstExamDate: LocalDate get() = examDates.min()
     val lastExamDate: LocalDate get() = examDates.max()
@@ -45,6 +49,7 @@ data class Exam(
 
 data class Catalog(
     val source: String,
+    val sourceUrl: String?,
     val updated: LocalDate,
     val exams: List<Exam>,
 )
@@ -56,6 +61,7 @@ object CatalogParser {
         val dto = json.decodeFromString(CatalogDto.serializer(), text)
         return Catalog(
             source = dto.kaynak,
+            sourceUrl = dto.kaynakUrl,
             updated = LocalDate.parse(dto.guncelleme),
             exams = dto.sinavlar.map { it.toExam() }.sortedBy { it.firstExamDate },
         )
@@ -76,6 +82,7 @@ object CatalogParser {
             result = sonuc.date(),
             note = not,
             tags = etiket.toSet(),
+            link = link,
         )
     }
 }

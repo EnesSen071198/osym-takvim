@@ -26,3 +26,12 @@ fun daysText(days: Long): String = when (days) {
     1L -> "Yarın"
     else -> "$days gün"
 }
+
+private val MONTH_YEAR = DateTimeFormatter.ofPattern("LLLL yyyy", TR)
+private val MONTH_ABBR = DateTimeFormatter.ofPattern("LLL", TR)
+
+/** Mart 2027 */
+fun LocalDate.monthYear(): String = format(MONTH_YEAR).replaceFirstChar { it.titlecase(TR) }
+
+/** MAR */
+fun LocalDate.monthAbbr(): String = format(MONTH_ABBR).uppercase(TR).removeSuffix(".")

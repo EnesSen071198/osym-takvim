@@ -1,6 +1,10 @@
 <resources>
     <string name="app_name">ÖSYM Takvim</string>
-    <string name="widget_name">Sınav sayacı</string>
-    <string name="widget_description">Takip ettiğin sınavlara kalan günler</string>
+    <string name="widget_upcoming">Yaklaşan sınavlar</string>
+    <string name="widget_upcoming_desc">Takip ettiğin sınavlarda sıradaki tarihler</string>
+    <string name="widget_countdown">Sınav geri sayımı</string>
+    <string name="widget_countdown_desc">En yakın sınavına kalan gün</string>
+    <string name="widget_open">Başvurusu açık sınavlar</string>
+    <string name="widget_open_desc">Başvurusu açık sınavlar ve son günler</string>
     <string name="channel_name">Sınav hatırlatmaları</string>
 </resources>

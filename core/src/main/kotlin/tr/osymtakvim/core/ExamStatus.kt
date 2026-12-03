@@ -64,3 +64,11 @@ object ExamStatus {
 
     fun isPast(exam: Exam, today: LocalDate): Boolean = phase(exam, today) == Phase.DONE
 }
+
+/** Zaman çizelgesinde aktif adım: 0 Başvuru, 1 Sınav, 2 Sonuç, 3 hepsi bitti. */
+fun Phase.step(): Int = when (this) {
+    Phase.APPLICATION_SOON, Phase.APPLICATION_OPEN, Phase.LATE_APPLICATION, Phase.WAITING_LATE -> 0
+    Phase.WAITING_EXAM, Phase.EXAM_DAY -> 1
+    Phase.WAITING_RESULT -> 2
+    Phase.DONE -> 3
+}

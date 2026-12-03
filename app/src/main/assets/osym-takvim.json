@@ -1,5 +1,6 @@
 {
-  "kaynak": "ÖSYM 2027 Yılı Sınav Takvimi (resmi: https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf)",
+  "kaynak": "ÖSYM 2027 Yılı Sınav Takvimi",
+  "kaynakUrl": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
   "guncelleme": "2026-12-03",
   "sinavlar": [
     {
