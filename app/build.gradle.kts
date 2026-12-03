@@ -6,19 +6,34 @@ plugins {
 
 android {
     namespace = "tr.osymtakvim"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "tr.osymtakvim"
+        // Play Store'a ilk yüklemeden sonra applicationId bir daha değiştirilemez.
+        applicationId = "io.github.enessen071198.sinavradari"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        targetSdk = 36
+        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
+        versionName = "1.0.0"
+    }
+
+    // Yükleme anahtarı (upload key) yalnızca ortam değişkenlerinden okunur; repoya girmez.
+    val keystorePath = System.getenv("SIGNING_KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("upload") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("upload")
         }
     }
     compileOptions {

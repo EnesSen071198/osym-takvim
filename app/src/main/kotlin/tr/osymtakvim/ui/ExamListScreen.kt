@@ -588,7 +588,8 @@ private fun SourceFooter(source: String, updated: LocalDate, onOpen: () -> Unit)
             fontWeight = FontWeight.SemiBold,
         )
         Text(
-            "Veri tarihi: ${updated.tr()}. Başvurudan önce tarihleri ÖSYM'den doğrula.",
+            "Veri tarihi: ${updated.tr()}. Başvurudan önce tarihleri ÖSYM'den doğrula. " +
+                "Bu uygulama ÖSYM'nin resmi uygulaması değildir ve ÖSYM ile bağlantısı yoktur.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
