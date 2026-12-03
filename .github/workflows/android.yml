@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -30,6 +32,20 @@ jobs:
         with:
           name: sinav-takip-unsigned-aab
           path: app/build/outputs/bundle/release/app-release.aab
+      - name: İmzasız AAB'yi build-artifacts dalına koy (yerelde imzalamak için)
+        if: github.event_name == 'pull_request'
+        run: |
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/app-release-unsigned.aab"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan build-artifacts
+          git rm -rq --cached .
+          git clean -fdxq -e .gradle
+          cp "$RUNNER_TEMP/app-release-unsigned.aab" .
+          echo "run ${{ github.run_number }} / ${{ github.event.pull_request.head.sha }}" > BUILD.txt
+          git add app-release-unsigned.aab BUILD.txt
+          git commit -qm "İmzasız AAB (run ${{ github.run_number }})"
+          git push -f origin build-artifacts
 
   release:
     # Play Store için imzalı AAB. Yalnızca elle (Actions > Android > Run workflow) veya v* etiketiyle çalışır.
