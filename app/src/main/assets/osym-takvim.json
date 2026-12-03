@@ -1,0 +1,403 @@
+{
+  "kaynak": "ÖSYM 2027 Yılı Sınav Takvimi (resmi: https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf)",
+  "guncelleme": "2026-12-03",
+  "sinavlar": [
+    {
+      "id": "2027-e-yds-1",
+      "ad": "2027-e-YDS İngilizce (1. oturum)",
+      "sinav": [
+        "2027-01-16"
+      ],
+      "not": "Başvurular kontenjanla sınırlı, erken kapanabilir",
+      "etiket": [
+        "yds",
+        "e-yds"
+      ]
+    },
+    {
+      "id": "2027-e-yds-2",
+      "ad": "2027-e-YDS İngilizce (2. oturum)",
+      "sinav": [
+        "2027-02-06"
+      ],
+      "not": "Başvurular kontenjanla sınırlı, erken kapanabilir",
+      "etiket": [
+        "yds",
+        "e-yds"
+      ]
+    },
+    {
+      "id": "2027-meb-ekys",
+      "ad": "2027-MEB-EKYS",
+      "sinav": [
+        "2027-02-21"
+      ]
+    },
+    {
+      "id": "2027-dguy",
+      "ad": "2027-DGUY",
+      "sinav": [
+        "2027-02-27"
+      ],
+      "basvuruBas": "2027-01-29",
+      "basvuruBit": "2027-02-03",
+      "sonuc": "2027-03-23",
+      "not": "Ön başvuru 13-20.01.2027",
+      "gecBasvuruBas": "2027-02-08"
+    },
+    {
+      "id": "2027-yokdil-1",
+      "ad": "2027-YÖKDİL/1",
+      "sinav": [
+        "2027-02-28"
+      ],
+      "basvuruBas": "2027-01-12",
+      "basvuruBit": "2027-01-20",
+      "sonuc": "2027-03-26",
+      "gecBasvuruBas": "2027-01-28"
+    },
+    {
+      "id": "2027-msu",
+      "ad": "2027-MSÜ",
+      "sinav": [
+        "2027-03-20"
+      ],
+      "basvuruBas": "2027-01-13",
+      "basvuruBit": "2027-02-10",
+      "sonuc": "2027-04-15",
+      "gecBasvuruBas": "2027-02-16"
+    },
+    {
+      "id": "2027-tus-1",
+      "ad": "2027-TUS 1. Dönem",
+      "sinav": [
+        "2027-03-27"
+      ],
+      "basvuruBas": "2027-02-02",
+      "basvuruBit": "2027-02-10",
+      "sonuc": "2027-04-22"
+    },
+    {
+      "id": "2027-yds-1",
+      "ad": "2027-YDS/1",
+      "sinav": [
+        "2027-03-28"
+      ],
+      "basvuruBas": "2027-02-03",
+      "basvuruBit": "2027-02-11",
+      "sonuc": "2027-04-21",
+      "etiket": [
+        "yds"
+      ],
+      "gecBasvuruBas": "2027-02-18"
+    },
+    {
+      "id": "2027-dib-mbsts",
+      "ad": "2027-DİB-MBSTS",
+      "sinav": [
+        "2027-04-04"
+      ],
+      "basvuruBas": "2027-02-09",
+      "basvuruBit": "2027-02-17",
+      "sonuc": "2027-04-21"
+    },
+    {
+      "id": "2027-tr-yos-1",
+      "ad": "2027-TR-YÖS/1",
+      "sinav": [
+        "2027-04-11"
+      ]
+    },
+    {
+      "id": "2027-ales-1",
+      "ad": "2027-ALES/1",
+      "sinav": [
+        "2027-04-18"
+      ],
+      "basvuruBas": "2027-02-24",
+      "basvuruBit": "2027-03-04",
+      "sonuc": "2027-05-07",
+      "gecBasvuruBas": "2027-03-17"
+    },
+    {
+      "id": "2027-e-yds-3",
+      "ad": "2027-e-YDS İngilizce (3. oturum)",
+      "sinav": [
+        "2027-04-24"
+      ],
+      "not": "Başvurular kontenjanla sınırlı, erken kapanabilir",
+      "etiket": [
+        "yds",
+        "e-yds"
+      ]
+    },
+    {
+      "id": "2027-hmgs-1",
+      "ad": "2027-HMGS/1",
+      "sinav": [
+        "2027-04-25"
+      ],
+      "basvuruBas": "2027-03-05",
+      "basvuruBit": "2027-03-17",
+      "sonuc": "2027-05-14",
+      "gecBasvuruBas": "2027-03-24"
+    },
+    {
+      "id": "2027-ydus",
+      "ad": "2027-YDUS",
+      "sinav": [
+        "2027-05-02"
+      ],
+      "sonuc": "2027-06-04"
+    },
+    {
+      "id": "2027-meb-ags",
+      "ad": "2027-MEB-AGS",
+      "sinav": [
+        "2027-05-08"
+      ],
+      "basvuruBas": "2027-03-19",
+      "basvuruBit": "2027-03-29",
+      "sonuc": "2027-06-11",
+      "gecBasvuruBas": "2027-04-06"
+    },
+    {
+      "id": "2027-oabt",
+      "ad": "2027-ÖABT",
+      "sinav": [
+        "2027-05-09"
+      ],
+      "basvuruBas": "2027-03-19",
+      "basvuruBit": "2027-03-29",
+      "sonuc": "2027-06-11",
+      "gecBasvuruBas": "2027-04-06"
+    },
+    {
+      "id": "2027-e-yokdil-ing-sos",
+      "ad": "2027-e-YÖKDİL (İngilizce-Sosyal)",
+      "sinav": [
+        "2027-05-29"
+      ],
+      "basvuruBas": "2027-05-04",
+      "basvuruBit": "2027-05-12",
+      "sonuc": "2027-05-29"
+    },
+    {
+      "id": "2027-yks",
+      "ad": "2027-YKS (TYT / AYT-YDT)",
+      "sinav": [
+        "2027-06-19",
+        "2027-06-20"
+      ],
+      "basvuruBas": "2027-02-04",
+      "basvuruBit": "2027-03-02",
+      "sonuc": "2027-07-21",
+      "gecBasvuruBas": "2027-03-16",
+      "gecBasvuruBit": "2027-03-18"
+    },
+    {
+      "id": "2027-e-yds-4",
+      "ad": "2027-e-YDS İngilizce (4. oturum)",
+      "sinav": [
+        "2027-06-26"
+      ],
+      "not": "Başvurular kontenjanla sınırlı, erken kapanabilir",
+      "etiket": [
+        "yds",
+        "e-yds"
+      ]
+    },
+    {
+      "id": "2027-ales-2",
+      "ad": "2027-ALES/2",
+      "sinav": [
+        "2027-07-11"
+      ],
+      "basvuruBas": "2027-05-25",
+      "basvuruBit": "2027-06-02",
+      "sonuc": "2027-07-30",
+      "gecBasvuruBas": "2027-06-09"
+    },
+    {
+      "id": "2027-dgs",
+      "ad": "2027-DGS",
+      "sinav": [
+        "2027-07-18"
+      ],
+      "basvuruBas": "2027-05-26",
+      "basvuruBit": "2027-06-03",
+      "sonuc": "2027-08-12",
+      "gecBasvuruBas": "2027-06-15"
+    },
+    {
+      "id": "2027-ozyes",
+      "ad": "2027-ÖZYES",
+      "sinav": [
+        "2027-07-21",
+        "2027-07-24"
+      ],
+      "basvuruBas": "2027-06-01",
+      "basvuruBit": "2027-06-10",
+      "sonuc": "2027-08-18",
+      "gecBasvuruBas": "2027-06-17"
+    },
+    {
+      "id": "2027-yokdil-2",
+      "ad": "2027-YÖKDİL/2",
+      "sinav": [
+        "2027-07-25"
+      ],
+      "basvuruBas": "2027-06-08",
+      "basvuruBit": "2027-06-16",
+      "sonuc": "2027-08-13",
+      "gecBasvuruBas": "2027-06-23"
+    },
+    {
+      "id": "2027-e-yds-5",
+      "ad": "2027-e-YDS İngilizce (5. oturum)",
+      "sinav": [
+        "2027-08-21"
+      ],
+      "not": "Başvurular kontenjanla sınırlı, erken kapanabilir",
+      "etiket": [
+        "yds",
+        "e-yds"
+      ]
+    },
+    {
+      "id": "2027-tus-2",
+      "ad": "2027-TUS 2. Dönem",
+      "sinav": [
+        "2027-08-22"
+      ],
+      "basvuruBas": "2027-07-05",
+      "basvuruBit": "2027-07-13",
+      "sonuc": "2027-09-16"
+    },
+    {
+      "id": "2027-kpss-a",
+      "ad": "2027-KPSS A (GY-GK + Alan Bilgisi)",
+      "sinav": [
+        "2027-09-12",
+        "2027-09-18",
+        "2027-09-19"
+      ],
+      "basvuruBas": "2027-07-08",
+      "basvuruBit": "2027-07-19",
+      "sonuc": "2027-10-13",
+      "etiket": [
+        "kpss"
+      ],
+      "gecBasvuruBas": "2027-07-28",
+      "gecBasvuruBit": "2027-07-29"
+    },
+    {
+      "id": "2027-e-yds-6",
+      "ad": "2027-e-YDS İngilizce (6. oturum)",
+      "sinav": [
+        "2027-09-25"
+      ],
+      "not": "Başvurular kontenjanla sınırlı, erken kapanabilir",
+      "etiket": [
+        "yds",
+        "e-yds"
+      ]
+    },
+    {
+      "id": "2027-hmgs-2",
+      "ad": "2027-HMGS/2",
+      "sinav": [
+        "2027-09-26"
+      ],
+      "basvuruBas": "2027-08-10",
+      "basvuruBit": "2027-08-18",
+      "sonuc": "2027-10-20",
+      "gecBasvuruBas": "2027-08-25"
+    },
+    {
+      "id": "2027-iyos",
+      "ad": "2027-İYÖS",
+      "sinav": [
+        "2027-09-26"
+      ],
+      "basvuruBas": "2027-08-10",
+      "basvuruBit": "2027-08-18",
+      "sonuc": "2027-10-20",
+      "gecBasvuruBas": "2027-08-25"
+    },
+    {
+      "id": "2027-tr-yos-2",
+      "ad": "2027-TR-YÖS/2",
+      "sinav": [
+        "2027-10-10"
+      ]
+    },
+    {
+      "id": "2027-e-yds-7",
+      "ad": "2027-e-YDS İngilizce (7. oturum)",
+      "sinav": [
+        "2027-10-16"
+      ],
+      "not": "Başvurular kontenjanla sınırlı, erken kapanabilir",
+      "etiket": [
+        "yds",
+        "e-yds"
+      ]
+    },
+    {
+      "id": "2027-dus",
+      "ad": "2027-DUS",
+      "sinav": [
+        "2027-10-24"
+      ],
+      "basvuruBas": "2027-09-07",
+      "basvuruBit": "2027-09-15",
+      "sonuc": "2027-11-18"
+    },
+    {
+      "id": "2027-eus",
+      "ad": "2027-EUS",
+      "sinav": [
+        "2027-11-06"
+      ],
+      "sonuc": "2027-11-25"
+    },
+    {
+      "id": "2027-yds-2",
+      "ad": "2027-YDS/2",
+      "sinav": [
+        "2027-11-21"
+      ],
+      "basvuruBas": "2027-10-05",
+      "basvuruBit": "2027-10-13",
+      "sonuc": "2027-12-10",
+      "etiket": [
+        "yds"
+      ],
+      "gecBasvuruBas": "2027-10-20"
+    },
+    {
+      "id": "2027-ales-3",
+      "ad": "2027-ALES/3",
+      "sinav": [
+        "2027-11-28"
+      ],
+      "basvuruBas": "2027-10-12",
+      "basvuruBit": "2027-10-20",
+      "sonuc": "2027-12-17",
+      "gecBasvuruBas": "2027-10-27"
+    },
+    {
+      "id": "2027-e-yds-8",
+      "ad": "2027-e-YDS İngilizce (8. oturum)",
+      "sinav": [
+        "2027-12-18"
+      ],
+      "not": "Başvurular kontenjanla sınırlı, erken kapanabilir",
+      "etiket": [
+        "yds",
+        "e-yds"
+      ]
+    }
+  ]
+}
