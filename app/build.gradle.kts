@@ -5,12 +5,12 @@ plugins {
 }
 
 android {
-    namespace = "tr.osymtakvim"
+    namespace = "tr.sinavtakip"
     compileSdk = 36
 
     defaultConfig {
         // Play Store'a ilk yüklemeden sonra applicationId bir daha değiştirilemez.
-        applicationId = "io.github.enessen071198.sinavradari"
+        applicationId = "io.github.enessen071198.sinavtakip"
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()

@@ -1,4 +1,4 @@
-# Sınav Radarı: Google Play'e yükleme rehberi
+# Sınav Takip: Google Play'e yükleme rehberi
 
 Bu rehber, uygulamayı **kişisel geliştirici hesabıyla** Google Play'e yüklemek için gereken her şeyi sırasıyla anlatır. Kurallar Aralık 2026 itibarıyla doğrulandı.
 
@@ -8,7 +8,7 @@ Bu rehber, uygulamayı **kişisel geliştirici hesabıyla** Google Play'e yükle
 
 | # | Ne | Durum | Nerede |
 |---|---|---|---|
-| 1 | İmzalı uygulama paketi (`.aab`) | GitHub Actions üretir | Actions > Android > Run workflow > `sinav-radari-release-aab` |
+| 1 | İmzalı uygulama paketi (`.aab`) | GitHub Actions üretir | Actions > Android > Run workflow > `sinav-takip-release-aab` |
 | 2 | Uygulama ikonu 512×512, 32-bit PNG | Hazır | `store/icon-512.png` |
 | 3 | Öne çıkan görsel 1024×500 | Hazır | `store/feature-graphic-1024x500.png` |
 | 4 | Telefon ekran görüntüleri (en az 2, en fazla 8) | **Senden** | Listesi `store/magaza-metinleri.md` içinde |
@@ -28,7 +28,7 @@ Bu rehber, uygulamayı **kişisel geliştirici hesabıyla** Google Play'e yükle
 3. Kimlik doğrulaması yap (T.C. kimlik kartı veya pasaport) ve telefon numaranı doğrula.
 4. Google bir Android cihaz doğrulaması da isteyebilir: telefonuna **Play Console** uygulamasını kurup aynı hesapla giriş yap.
 
-⚠️ Hesaptaki geliştirici adı mağazada görünür. Ad olarak "ÖSYM" ya da resmi kurum çağrıştıran bir ad kullanma.
+⚠️ Hesaptaki geliştirici adı mağazada görünür. Resmi bir kurumu çağrıştıran bir ad kullanma.
 
 ---
 
@@ -36,16 +36,16 @@ Bu rehber, uygulamayı **kişisel geliştirici hesabıyla** Google Play'e yükle
 Play, uygulamanın gizlilik politikasının **herkese açık bir web adresinde** olmasını ister. Repo özel olduğu için GitHub Pages ücretsiz planda çalışmaz. En kolay yol:
 
 1. https://sites.google.com > **Boş site** oluştur.
-2. Başlık: `Sınav Radarı – Gizlilik Politikası`.
+2. Başlık: `Sınav Takip – Gizlilik Politikası`.
 3. `docs/gizlilik-politikasi.html` içindeki metni kopyala ve yapıştır. `ILETISIM_EPOSTASI` yazan yere destek e-postanı yaz.
-4. Sağ üstten **Yayınla**'ya bas, adres seç (ör. `sites.google.com/view/sinavradari-gizlilik`).
+4. Sağ üstten **Yayınla**'ya bas, adres seç (ör. `sites.google.com/view/sinavtakip-gizlilik`).
 5. Bu adresi bir kenara yaz, Bölüm 4'te gerekecek.
 
 ---
 
 ## 3. Uygulamayı oluştur
 Play Console > **Uygulama oluştur (Create app)**:
-- Uygulama adı: `Sınav Radarı: Sınav Takvimi`
+- Uygulama adı: `Sınav Takip - Sınav Takvimi`
 - Varsayılan dil: **Türkçe – tr-TR**
 - Uygulama mı oyun mu: **Uygulama**
 - Ücretsiz mi ücretli mi: **Ücretsiz**. Bu seçim sonradan ücretliye çevrilemez.
@@ -68,7 +68,7 @@ Play Console > **Uygulama oluştur (Create app)**:
 | **Devlet uygulamaları** | **Hayır**. Bu resmi bir devlet uygulaması değil |
 | **Finansal özellikler / Sağlık** | Hiçbiri |
 
-⚠️ **Resmi kurum bilgisi kuralı:** Google, bir devlet kurumunun bilgisini sunan ama o kurumla bağlantısı olmayan uygulamalardan iki şey istiyor. Kaynak bilgisi açıklamada kolayca görünmeli. Ayrıca açıklamada uygulamanın o kurumu temsil etmediği açıkça yazmalı. `magaza-metinleri.md` içindeki tam açıklamada ikisi de var, **o kısmı silme**. ÖSYM logosu veya ÖSYM'ye benzeyen görseller kullanma, yoksa uygulama "taklit" gerekçesiyle reddedilebilir.
+⚠️ **Resmi kurum bilgisi kuralı:** Google, bir devlet kurumunun bilgisini sunan ama o kurumla bağlantısı olmayan uygulamalardan iki şey istiyor. Kaynak bilgisi açıklamada kolayca görünmeli. Ayrıca açıklamada uygulamanın o kurumu temsil etmediği açıkça yazmalı. `magaza-metinleri.md` içindeki tam açıklamanın sonundaki **BİLGİLENDİRME** bölümü bu iki şartı karşılıyor, **o kısmı silme**. Uygulama adında, ikonunda ve görsellerde kurum adı veya logosu yok. Böyle kalması gerekiyor, yoksa uygulama "taklit" gerekçesiyle reddedilebilir.
 
 ---
 
@@ -90,7 +90,7 @@ Play Console > **Uygulama oluştur (Create app)**:
 3. **Yeni sürüm oluştur:**
    - İlk yüklemede **Play Uygulama İmzalama (Play App Signing)** teklifini kabul et. Google uygulamanın son imzasını kendi saklar, sen yalnızca yükleme anahtarını kullanırsın.
    - `app-release.aab` dosyasını yükle.
-   - Sürüm notu: `İlk sürüm: ÖSYM sınav ve başvuru tarihleri, widget'lar, hatırlatmalar.`
+   - Sürüm notu: `İlk sürüm: Sınav ve başvuru tarihleri, widget'lar, hatırlatmalar.`
 4. **İncelemeye gönder.** İlk inceleme birkaç gün sürebilir.
 5. Onaylanınca **katılım bağlantısını (opt-in link)** test kullanıcılarına gönder. Her biri bağlantıdan "Test kullanıcısı ol" diyip uygulamayı Play'den indirmeli.
 6. 14 gün boyunca test kullanıcıları uygulamayı arada bir açsın. Kapalı test parçasını **duraklatma**, duraklatırsan 14 günlük süre sıfırlanır.
@@ -109,12 +109,12 @@ Play Console > **Uygulama oluştur (Create app)**:
 ## 8. Yeni sürüm çıkarmak (ileride)
 1. Kodu güncelle ve main dalına birleştir.
 2. GitHub > **Actions > Android > Run workflow**. `versionCode` her çalıştırmada otomatik artar.
-3. `sinav-radari-release-aab` dosyasını indir, Play Console'da yeni sürüm olarak yükle.
+3. `sinav-takip-release-aab` dosyasını indir, Play Console'da yeni sürüm olarak yükle.
 
 ---
 
 ## Teknik bilgiler (Play Console sorarsa)
-- Paket adı (applicationId): `io.github.enessen071198.sinavradari`. İlk yüklemeden sonra **değiştirilemez**.
+- Paket adı (applicationId): `io.github.enessen071198.sinavtakip`. İlk yüklemeden sonra **değiştirilemez**.
 - Hedef API: 36 (Android 16), en düşük: 26 (Android 8.0)
 - İzinler: yalnızca `POST_NOTIFICATIONS` (bildirim). İnternet, konum, kamera veya rehber izni yok.
 - Arka plan işi: WorkManager ile günde bir kontrol. Ön plan servisi ve tam zamanlı alarm yok.

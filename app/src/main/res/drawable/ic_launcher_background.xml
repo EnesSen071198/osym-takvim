@@ -19,7 +19,7 @@
             </gradient>
         </aapt:attr>
     </path>
-    <!-- Hafif radar halkaları -->
+    <!-- Hafif halka deseni -->
     <path
         android:pathData="M54,54m-44,0a44,44 0,1 1,88 0a44,44 0,1 1,-88 0"
         android:strokeWidth="1.5"

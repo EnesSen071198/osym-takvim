@@ -1,21 +1,21 @@
-# Sınav Radarı: Play Store mağaza metinleri
+# Sınav Takip: Play Store mağaza metinleri
 
 ## Uygulama adı (en fazla 30 karakter)
 ```
-Sınav Radarı: Sınav Takvimi
+Sınav Takip - Sınav Takvimi
 ```
 
 ## Kısa açıklama (en fazla 80 karakter)
 ```
-ÖSYM sınav ve başvuru tarihleri, geri sayım widget'ı ve hatırlatmalar.
+Sınav ve başvuru tarihleri, geri sayım widget'ı ve hatırlatmalar tek yerde.
 ```
 
 ## Tam açıklama (en fazla 4000 karakter)
 ```
-Sınav Radarı, ÖSYM'nin düzenlediği sınavların sınav, başvuru, geç başvuru ve sonuç tarihlerini tek ekranda toplar. Başvuru tarihini kaçırma, sınavına kaç gün kaldığını ana ekranında gör.
+Sınav Takip; KPSS, YKS, ALES, DGS, YDS, e-YDS, YÖKDİL, MSÜ, TUS, DUS ve diğer merkezi sınavların sınav, başvuru, geç başvuru ve sonuç tarihlerini tek ekranda toplar. Başvuru tarihini kaçırma, sınavına kaç gün kaldığını ana ekranında gör.
 
 ÖNE ÇIKANLAR
-• Tüm sınavlar tek listede: KPSS, YKS, ALES, DGS, YDS, e-YDS, YÖKDİL, MSÜ, TUS, DUS ve diğerleri
+• Tüm sınavlar tek listede, aylara göre gruplu
 • Başvurusu açık sınavlar filtresi ve son güne kalan süre
 • ★ ile takip et: ilgilendiğin sınavları öne çıkar
 • 3 farklı ana ekran widget'ı: Yaklaşanlar, Geri sayım ve Başvurusu açık. Widget'ta hangi sınavın görüneceğini sen seçersin
@@ -27,14 +27,10 @@ Sınav Radarı, ÖSYM'nin düzenlediği sınavların sınav, başvuru, geç baş
 • Kilit ekranında kalan gün (isteğe bağlı)
 • Reklam yok, hesap yok, internet izni yok. Verilerin yalnızca telefonunda kalır
 
-ÖNEMLİ BİLGİLENDİRME
-Sınav Radarı bağımsız bir uygulamadır. ÖSYM'nin (Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı) veya herhangi bir kamu kurumunun resmi uygulaması değildir ve bu kurumlarla bağlantısı yoktur.
+BİLGİLENDİRME
+Sınav Takip bağımsız bir uygulamadır. Hiçbir kamu kurumunun resmi uygulaması değildir ve hiçbir kurumla bağlantısı yoktur.
 
-Tarihler, ÖSYM'nin kamuya açık sınav takviminden derlenmiştir:
-• ÖSYM resmi sitesi: https://www.osym.gov.tr
-• 2027 Yılı Sınav Takvimi: https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf
-
-ÖSYM takvimde değişiklik yapabilir. Başvuru yapmadan önce tarihleri mutlaka ÖSYM'nin resmi sitesinden doğrula. Başvurular yalnızca ÖSYM Aday İşlemleri Sistemi (https://ais.osym.gov.tr) üzerinden yapılır.
+Kaynak: Tarihler, sınavları düzenleyen kurumun kamuya açık resmi sınav takviminden derlenmiştir (https://www.osym.gov.tr). Takvimde değişiklik olabilir. Başvuru yapmadan önce tarihleri mutlaka resmi kaynaktan doğrula. Başvurular yalnızca resmi aday işlemleri sistemi üzerinden yapılır.
 ```
 
 ## Kategori ve etiketler
@@ -43,13 +39,13 @@ Tarihler, ÖSYM'nin kamuya açık sınav takviminden derlenmiştir:
 - Etiketler (Store settings > Tags): Eğitim, Takvim, Verimlilik (Play'in listesinde olanları seç)
 
 ## İletişim bilgileri (Store settings)
-- E-posta: **zorunlu**, herkese açık görünür. Bunun için ayrı bir e-posta açman iyi olur (ör. sinavradari.destek@gmail.com).
+- E-posta: **zorunlu**, herkese açık görünür. Bunun için ayrı bir e-posta açman iyi olur (ör. sinavtakip.destek@gmail.com).
 - Web sitesi: isteğe bağlı (gizlilik politikası sayfasının adresini verebilirsin).
 
 ## Telefon ekran görüntüleri (en az 2, en fazla 8)
 Telefonundan şu ekranların ekran görüntüsünü al (dikey, en az 1080 px genişlik önerilir):
 1. Takvim sekmesi: üstte geri sayım kartı ve liste
-2. Bir sınav kartı açık hâlde (tarihler + Başvur / ÖSYM / Takvime ekle butonları)
+2. Bir sınav kartı açık hâlde (tarihler + Başvuru sayfası / Resmi sayfa / Takvime ekle butonları)
 3. "Başvurusu açık" filtresi
 4. Hedef sekmesi (sayaç + haftalık ilerleme)
 5. Puan sekmesi (YDS)

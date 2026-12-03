@@ -11,5 +11,5 @@
     android:targetCellHeight="2"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen"
-    android:configure="tr.osymtakvim.widget.WidgetConfigActivity"
+    android:configure="tr.sinavtakip.widget.WidgetConfigActivity"
     android:widgetFeatures="reconfigurable" />

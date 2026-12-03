@@ -12,6 +12,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "osym-takvim"
+rootProject.name = "sinav-takip"
 include(":core")
 include(":app")
