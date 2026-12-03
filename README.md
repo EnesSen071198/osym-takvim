@@ -8,6 +8,11 @@
 - **Takip (★):** İlk açılışta KPSS ve YDS/e-YDS sınavları otomatik takibe alınır.
 - **Widget'lar (3 çeşit, boyutlandırılabilir):** Yaklaşan sınavlar, Sınav geri sayımı (büyük sayaç), Başvurusu açık sınavlar.
 - **Widget'ta sınav seçimi:** Widget eklerken hangi sınav(lar)ın gösterileceği seçilir (geri sayımda tek, listede çoklu). Android 12+ cihazlarda widget'a uzun basıp "Ayarla" ile sonradan değiştirilebilir. "Otomatik" seçilirse ★ takip edilenler gösterilir.
+- **Hedef sekmesi:** Tek bir hedef sınav seç; büyük geri sayım, çalışma sayacı (başlat/durdur, +15/30/60 dk), haftalık hedef ve ilerleme çubuğu, son 7 gün grafiği, seri (🔥) sayacı.
+- **Kilit ekranı:** İsteğe bağlı, sessiz ve sabit "X gün kaldı" bildirimi (hedef sınav ya da en yakın takip edilen).
+- **Puan sekmesi:** YDS/e-YDS/YÖKDİL puanı (kesin, doğru × 1,25) ve seviye; KPSS P3 için netten yaklaşık puan aralığı.
+- **Sınav günü listesi:** Kimlik, giriş belgesi, bina bilgisi vb. işaretlenebilir liste (sınav başına kaydedilir).
+- **Geçmiş yıllar:** Bazı sınavlarda önceki yılların başvuru/katılım sayıları.
 - **Bildirim (her sabah ~09:00):** Başvuru başladı, başvuruya 2 gün kaldı, başvuru son gün, geç başvuru son gün, sınav yarın, sonuç günü.
 
 ## Veri

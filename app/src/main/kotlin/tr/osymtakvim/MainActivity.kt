@@ -9,7 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import tr.osymtakvim.ui.ExamListScreen
+import tr.osymtakvim.ui.AppRoot
 import tr.osymtakvim.ui.OsymTheme
 
 class MainActivity : ComponentActivity() {
@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
             askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         setContent {
-            OsymTheme { ExamListScreen() }
+            OsymTheme { AppRoot() }
         }
     }
 }

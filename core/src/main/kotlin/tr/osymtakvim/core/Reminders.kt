@@ -23,7 +23,7 @@ object Reminders {
                 add(Reminder(exam.id, exam.name, "Geç başvuru için bugün son gün!"))
             }
             if (exam.examDates.contains(today.plusDays(1))) {
-                add(Reminder(exam.id, exam.name, "Sınav yarın. Kimliğini ve giriş belgeni unutma."))
+                add(Reminder(exam.id, exam.name, "Sınav yarın. Uygulamadaki sınav günü kontrol listesine göz at."))
             }
             if (exam.result == today) {
                 add(Reminder(exam.id, exam.name, "Sonuçlar bugün açıklanıyor."))

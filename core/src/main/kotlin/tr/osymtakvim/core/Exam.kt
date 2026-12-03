@@ -18,6 +18,7 @@ data class ExamDto(
     val not: String? = null,
     val etiket: List<String> = emptyList(),
     val link: String? = null,
+    val gecmis: List<String> = emptyList(),
 )
 
 @Serializable
@@ -42,6 +43,8 @@ data class Exam(
     val tags: Set<String>,
     /** Sınava özel ÖSYM sayfası; yoksa ÖSYM ana sayfası kullanılır. */
     val link: String? = null,
+    /** Geçmiş yıl bilgileri (ör. "2026: 2.425.560 başvuru"). */
+    val history: List<String> = emptyList(),
 ) {
     val firstExamDate: LocalDate get() = examDates.min()
     val lastExamDate: LocalDate get() = examDates.max()
@@ -83,6 +86,7 @@ object CatalogParser {
             note = not,
             tags = etiket.toSet(),
             link = link,
+            history = gecmis,
         )
     }
 }

@@ -160,7 +160,10 @@
       "basvuruBas": "2027-03-19",
       "basvuruBit": "2027-03-29",
       "sonuc": "2027-06-11",
-      "gecBasvuruBas": "2027-04-06"
+      "gecBasvuruBas": "2027-04-06",
+      "gecmis": [
+        "2025 (ilk yıl): 383.441 aday katıldı"
+      ]
     },
     {
       "id": "2027-oabt",
@@ -194,7 +197,11 @@
       "basvuruBit": "2027-03-02",
       "sonuc": "2027-07-21",
       "gecBasvuruBas": "2027-03-16",
-      "gecBasvuruBit": "2027-03-18"
+      "gecBasvuruBit": "2027-03-18",
+      "gecmis": [
+        "2026: 2.425.560 başvuru (TYT); AYT 1.628.200, YDT 203.679",
+        "2025: 2.560.649 başvuru"
+      ]
     },
     {
       "id": "2027-e-yds-4",
@@ -290,7 +297,10 @@
         "kpss"
       ],
       "gecBasvuruBas": "2027-07-28",
-      "gecBasvuruBit": "2027-07-29"
+      "gecBasvuruBit": "2027-07-29",
+      "gecmis": [
+        "2026 KPSS Lisans (GY-GK): 1.708.329 başvuru"
+      ]
     },
     {
       "id": "2027-e-yds-6",

@@ -33,6 +33,7 @@ class DailyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     override suspend fun doWork(): Result {
         val ctx = applicationContext
         refreshAllWidgets(ctx)
+        CountdownNotification.refresh(ctx)
 
         val today = LocalDate.now()
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

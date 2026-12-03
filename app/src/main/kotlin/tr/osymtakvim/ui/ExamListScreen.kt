@@ -5,6 +5,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -29,7 +30,9 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -81,7 +84,10 @@ import tr.osymtakvim.core.range
 import tr.osymtakvim.core.step
 import tr.osymtakvim.core.tr
 import tr.osymtakvim.data.ExamRepository
+import tr.osymtakvim.data.ChecklistStore
 import tr.osymtakvim.data.Favorites
+import tr.osymtakvim.data.StudyStore
+import tr.osymtakvim.core.ExamDayChecklist
 import tr.osymtakvim.widget.refreshAllWidgets
 import java.time.LocalDate
 import java.time.YearMonth
@@ -95,7 +101,7 @@ private enum class Filter(val label: String) {
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
-fun ExamListScreen() {
+fun ExamListScreen(onMakeTarget: () -> Unit = {}) {
     val context = LocalContext.current
     val catalog = remember { ExamRepository.catalog(context) }
     val favorites by Favorites.flow(context).collectAsStateWithLifecycle()
@@ -127,6 +133,7 @@ fun ExamListScreen() {
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp),
         topBar = {
             LargeTopAppBar(
                 title = { Text("Sınav Takvimi") },
@@ -209,6 +216,10 @@ fun ExamListScreen() {
                         today = today,
                         favorite = exam.id in favs,
                         onToggle = { Favorites.toggle(context, exam.id) },
+                        onMakeTarget = {
+                            StudyStore.setTarget(context, exam.id)
+                            onMakeTarget()
+                        },
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                     )
                 }
@@ -296,12 +307,15 @@ private fun ExamCard(
     today: LocalDate,
     favorite: Boolean,
     onToggle: () -> Unit,
+    onMakeTarget: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val phase = ExamStatus.phase(exam, today)
     val next = ExamStatus.nextEvent(exam, today)
     var expanded by rememberSaveable(exam.id) { mutableStateOf(false) }
+    var showChecklist by remember { mutableStateOf(false) }
+    if (showChecklist) ChecklistDialog(exam, onDismiss = { showChecklist = false })
     val past = phase == Phase.DONE
 
     ElevatedCard(
@@ -362,6 +376,13 @@ private fun ExamCard(
                 InfoLine("Geç başvuru", range(exam.lateStart, exam.lateEnd))
                 InfoLine("Sınav", exam.examDates.joinToString(", ") { it.tr() })
                 InfoLine("Sonuç", exam.result?.tr())
+                if (exam.history.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("Geçmiş yıllar", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    exam.history.forEach {
+                        Text("• $it", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 exam.note?.let {
                     Spacer(Modifier.height(4.dp))
                     Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -376,6 +397,8 @@ private fun ExamCard(
                     }
                     OutlinedButton(onClick = { context.openUrl(Links.examPage(exam)) }) { Text("ÖSYM sayfası") }
                     if (!past) CalendarButton(exam, today)
+                    if (!past) FilledTonalButton(onClick = onMakeTarget) { Text("🎯 Hedef yap") }
+                    if (!past) OutlinedButton(onClick = { showChecklist = true }) { Text("✓ Sınav günü listesi") }
                 }
             } else {
                 Row(
@@ -570,4 +593,37 @@ private fun SourceFooter(source: String, updated: LocalDate, onOpen: () -> Unit)
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+}
+
+@Composable
+private fun ChecklistDialog(exam: Exam, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    var checked by remember { mutableStateOf(ChecklistStore.checked(context, exam.id)) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Tamam") } },
+        title = { Text("Sınav günü listesi") },
+        text = {
+            Column {
+                Text(
+                    "${exam.name} · ${checked.size}/${ExamDayChecklist.items.size} hazır",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Spacer(Modifier.height(8.dp))
+                ExamDayChecklist.items.forEachIndexed { i, item ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { checked = ChecklistStore.toggle(context, exam.id, i) },
+                    ) {
+                        Checkbox(checked = i in checked, onCheckedChange = { checked = ChecklistStore.toggle(context, exam.id, i) })
+                        Text(item, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        },
+    )
 }
