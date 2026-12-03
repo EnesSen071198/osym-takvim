@@ -8,7 +8,7 @@ Bu rehber, uygulamayı **kişisel geliştirici hesabıyla** Google Play'e yükle
 
 | # | Ne | Durum | Nerede |
 |---|---|---|---|
-| 1 | İmzalı uygulama paketi (`.aab`) | GitHub Actions üretir | Actions > Android > Run workflow > `sinav-takip-release-aab` |
+| 1 | İmzalı uygulama paketi (`.aab`) | Hazır | `sinav-takip-1.0.0.aab` (proje dosyalarında) |
 | 2 | Uygulama ikonu 512×512, 32-bit PNG | Hazır | `store/icon-512.png` |
 | 3 | Öne çıkan görsel 1024×500 | Hazır | `store/feature-graphic-1024x500.png` |
 | 4 | Telefon ekran görüntüleri (en az 2, en fazla 8) | **Senden** | Listesi `store/magaza-metinleri.md` içinde |
@@ -108,8 +108,9 @@ Play Console > **Uygulama oluştur (Create app)**:
 
 ## 8. Yeni sürüm çıkarmak (ileride)
 1. Kodu güncelle ve main dalına birleştir.
-2. GitHub > **Actions > Android > Run workflow**. `versionCode` her çalıştırmada otomatik artar.
-3. `sinav-takip-release-aab` dosyasını indir, Play Console'da yeni sürüm olarak yükle.
+2. İlk seferde `ANAHTAR-BILGILERI.txt` içindeki 4 değeri GitHub'da **Settings > Secrets and variables > Actions** altına ekle.
+3. GitHub > **Actions > Android > Run workflow**. `versionCode` her çalıştırmada otomatik artar.
+4. `sinav-takip-release-aab` dosyasını indir, Play Console'da yeni sürüm olarak yükle.
 
 ---
 
