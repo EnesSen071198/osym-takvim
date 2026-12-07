@@ -64,7 +64,16 @@ class ExamStatusTest {
         assertEquals(1, ExamStatus.phase(yds, d("2027-03-01")).step())
         assertEquals(2, ExamStatus.phase(yds, d("2027-04-01")).step())
         assertEquals(3, ExamStatus.phase(yds, d("2027-05-01")).step())
-        assertEquals(Links.OFFICIAL_HOME, Links.examPage(yds))
+        assertEquals("https://www.osym.gov.tr/SinavGrubu/Index/7", Links.examPage(yds))
+        fun page(id: String) = Links.examPage(yds.copy(id = id))
+        assertEquals("https://www.osym.gov.tr/SinavGrubu/Index/5", page("2027-ales-1"))
+        assertEquals("https://www.osym.gov.tr/SinavGrubu/Index/7", page("2027-e-yds-3"))
+        assertEquals("https://www.osym.gov.tr/SinavGrubu/Index/10", page("2027-ydus"))
+        assertEquals("https://www.osym.gov.tr/SinavGrubu/Index/9", page("2027-dus"))
+        assertEquals("https://www.osym.gov.tr/SinavGrubu/Index/12", page("2027-e-yokdil-ing-sos"))
+        assertEquals("https://www.osym.gov.tr/SinavGrubu/Index/47", page("2027-dib-mbsts"))
+        assertEquals("https://www.osym.gov.tr/SinavGrubu/Index/3", page("2027-kpss-a"))
+        assertEquals(Links.OFFICIAL_HOME, page("2027-dguy"))
     }
 
     @Test fun turkishDateFormatting() {
