@@ -74,7 +74,7 @@ private val STUDY_WIDE = DpSize(250.dp, 110.dp)
 /** Uygulamayı Hedef sekmesinde açar. */
 private fun openGoal(context: Context) = actionStartActivity(
     Intent(context, MainActivity::class.java)
-        .putExtra(MainActivity.EXTRA_TAB, 1)
+        .putExtra(MainActivity.EXTRA_TAB, 2)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
 )
 

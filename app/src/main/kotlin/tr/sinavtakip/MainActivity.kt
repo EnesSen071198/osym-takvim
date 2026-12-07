@@ -15,7 +15,7 @@ import tr.sinavtakip.ui.AppTheme
 class MainActivity : ComponentActivity() {
 
     companion object {
-        /** Widget'tan açılırken gidilecek sekme (0 Takvim, 1 Çalışmalarım, 2 Puan). */
+        /** Widget'tan açılırken gidilecek sekme (0 Takvim, 1 Denemeler, 2 Çalışmalarım, 3 Puan, 4 Odak). */
         const val EXTRA_TAB = "sekme"
     }
 
