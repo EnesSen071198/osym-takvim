@@ -33,6 +33,9 @@ object StudyStore {
 
     private val state = MutableStateFlow<StudyState?>(null)
 
+    /** Her değişiklikten sonra çağrılır (widget'ları yenilemek için). */
+    @Volatile var onChanged: ((Context) -> Unit)? = null
+
     fun flow(context: Context): StateFlow<StudyState?> {
         if (state.value == null) state.value = load(context)
         return state.asStateFlow()
@@ -61,6 +64,12 @@ object StudyStore {
         update(context) { it.copy(questions = it.questions + QuestionEntry(day, subject, correct, wrong, blank)) }
     }
 
+    /** Widget'tan doğru/yanlış ayrımı olmadan soru ekler. */
+    fun addQuick(context: Context, subject: String, count: Int, day: LocalDate = LocalDate.now()) {
+        if (count <= 0) return
+        update(context) { it.copy(questions = it.questions + QuestionEntry(day, subject, 0, 0, 0, quick = count)) }
+    }
+
     fun removeQuestions(context: Context, entry: QuestionEntry) =
         update(context) { s ->
             val i = s.questions.lastIndexOf(entry)
@@ -82,6 +91,7 @@ object StudyStore {
         val next = change(current(context))
         save(context, next)
         state.value = next
+        onChanged?.invoke(context.applicationContext)
     }
 
     private fun load(context: Context): StudyState {

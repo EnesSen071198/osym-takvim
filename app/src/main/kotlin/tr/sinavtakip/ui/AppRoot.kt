@@ -55,8 +55,8 @@ private val TABS = listOf(
 )
 
 @Composable
-fun AppRoot() {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+fun AppRoot(initialTab: Int = 0) {
+    var tab by rememberSaveable { mutableIntStateOf(initialTab.coerceIn(0, 3)) }
     Scaffold(
         bottomBar = { BottomBar(selected = tab, onSelect = { tab = it }) },
     ) { padding ->

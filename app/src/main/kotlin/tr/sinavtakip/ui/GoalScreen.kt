@@ -377,12 +377,13 @@ private fun TodayEntries(entries: List<QuestionEntry>) {
                 Column(Modifier.weight(1f)) {
                     Text(e.subject, style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "${e.correct} D · ${e.wrong} Y · ${e.blank} B",
+                        if (e.marked == 0) "${e.quick} soru · widget'tan hızlı kayıt"
+                        else "${e.correct} D · ${e.wrong} Y · ${e.blank} B" + (if (e.quick > 0) " · +${e.quick}" else ""),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                AccuracyPill(if (e.solved == 0) null else e.correct.toDouble() / e.solved)
+                AccuracyPill(if (e.marked == 0) null else e.correct.toDouble() / e.marked)
                 Spacer(Modifier.width(8.dp))
                 Text(
                     "✕",
@@ -564,7 +565,7 @@ private fun HistoryCard(entries: List<QuestionEntry>) {
                         maxLines = 2,
                     )
                 }
-                AccuracyPill(if (d.solved == 0) null else d.correct.toDouble() / d.solved)
+                AccuracyPill(d.accuracy)
             }
         }
     }

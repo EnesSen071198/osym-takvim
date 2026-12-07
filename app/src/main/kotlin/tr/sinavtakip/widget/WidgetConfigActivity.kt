@@ -73,11 +73,13 @@ class WidgetConfigActivity : ComponentActivity() {
         }
         val providerClass = AppWidgetManager.getInstance(this)
             .getAppWidgetInfo(appWidgetId)?.provider?.className.orEmpty()
-        val single = providerClass.endsWith("CountdownWidgetReceiver")
+        val kind = WidgetPinner.Kind.ofProvider(providerClass) ?: WidgetPinner.Kind.UPCOMING
+        val single = kind == WidgetPinner.Kind.COUNTDOWN
+        val max = if (kind == WidgetPinner.Kind.MULTI) 3 else Int.MAX_VALUE
 
         // Widget uygulamanın içinden seçilip eklendiyse seçimi tekrar sorma.
         WidgetSelections.takePending(this)?.let { pending ->
-            lifecycleScope.launch { save(appWidgetId, pending.takeIf { it.isNotEmpty() }, single) }
+            lifecycleScope.launch { save(appWidgetId, pending.takeIf { it.isNotEmpty() }, kind) }
             return
         }
 
@@ -89,18 +91,19 @@ class WidgetConfigActivity : ComponentActivity() {
             AppTheme {
                 ConfigScreen(
                     single = single,
+                    max = max,
                     exams = exams,
                     favorites = Favorites.ids(this),
                     initial = initial,
-                    onSave = { selection -> save(appWidgetId, selection, single) },
+                    onSave = { selection -> save(appWidgetId, selection, kind) },
                 )
             }
         }
     }
 
-    private suspend fun save(appWidgetId: Int, selection: Set<String>?, single: Boolean) {
+    private suspend fun save(appWidgetId: Int, selection: Set<String>?, kind: WidgetPinner.Kind) {
         WidgetSelections.set(this, appWidgetId, selection)
-        WidgetData.refresh(this, appWidgetId, if (single) CountdownWidget() else UpcomingWidget())
+        WidgetData.refresh(this, appWidgetId, kind.factory())
         setResult(Activity.RESULT_OK, resultIntent(appWidgetId))
         finish()
     }
@@ -113,6 +116,7 @@ class WidgetConfigActivity : ComponentActivity() {
 @Composable
 private fun ConfigScreen(
     single: Boolean,
+    max: Int,
     exams: List<Exam>,
     favorites: Set<String>,
     initial: Set<String>?,
@@ -130,7 +134,15 @@ private fun ConfigScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(if (single) "Geri sayım için sınav seç" else "Widget'ta gösterilecek sınavlar") })
+            TopAppBar(title = {
+                Text(
+                    when {
+                        single -> "Geri sayım için sınav seç"
+                        max < Int.MAX_VALUE -> "En fazla $max sınav seç"
+                        else -> "Widget'ta gösterilecek sınavlar"
+                    },
+                )
+            })
         },
         bottomBar = {
             Surface(tonalElevation = 3.dp) {
@@ -178,7 +190,11 @@ private fun ConfigScreen(
                             setOf(exam.id)
                         } else {
                             val current = selection.orEmpty()
-                            if (checked) current - exam.id else current + exam.id
+                            when {
+                                checked -> current - exam.id
+                                current.size >= max -> current
+                                else -> current + exam.id
+                            }
                         }
                     },
                 )

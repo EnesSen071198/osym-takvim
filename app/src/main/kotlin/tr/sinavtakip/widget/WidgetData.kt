@@ -108,9 +108,20 @@ object WidgetData {
             ?.let { (exam, start) -> "Sıradaki: ${shortName(exam)} · ${start.trShort()}" }
 }
 
-suspend fun refreshAllWidgets(context: Context) {
+suspend fun refreshAllWidgets(context: Context) = refreshWidgets(context, WidgetPinner.Kind.entries)
+
+/** Çalışma Odam widget'larını yeniler (soru, sayaç değişince). */
+suspend fun refreshStudyWidgets(context: Context) = refreshWidgets(
+    context,
+    listOf(WidgetPinner.Kind.GOAL, WidgetPinner.Kind.QUICK, WidgetPinner.Kind.TIMER, WidgetPinner.Kind.WEEKLY),
+)
+
+private suspend fun refreshWidgets(context: Context, kinds: List<WidgetPinner.Kind>) {
     val manager = GlanceAppWidgetManager(context)
-    listOf(UpcomingWidget(), CountdownWidget(), OpenApplicationsWidget()).forEach { widget ->
-        manager.getGlanceIds(widget::class.java).forEach { id -> WidgetData.refresh(context, id, widget) }
+    kinds.forEach { kind ->
+        val widget = kind.factory()
+        manager.getGlanceIds(widget::class.java).forEach { id ->
+            runCatching { WidgetData.refresh(context, id, widget) }
+        }
     }
 }

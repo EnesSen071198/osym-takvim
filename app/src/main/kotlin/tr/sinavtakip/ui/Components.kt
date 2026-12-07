@@ -90,6 +90,7 @@ fun ExamPickerDialog(
     favorites: Set<String>,
     single: Boolean,
     confirmText: String = "Seç",
+    max: Int = Int.MAX_VALUE,
     onDismiss: () -> Unit,
     onConfirm: (Set<String>) -> Unit,
 ) {
@@ -133,7 +134,11 @@ fun ExamPickerDialog(
                                 .background(if (isOn) accent.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceContainerLow)
                                 .clickable {
                                     if (single) onConfirm(setOf(exam.id))
-                                    else selected = if (isOn) selected - exam.id else selected + exam.id
+                                    else selected = when {
+                                        isOn -> selected - exam.id
+                                        selected.size >= max -> selected
+                                        else -> selected + exam.id
+                                    }
                                 }
                                 .padding(12.dp),
                             verticalAlignment = Alignment.CenterVertically,

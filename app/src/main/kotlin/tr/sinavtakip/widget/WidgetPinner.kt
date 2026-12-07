@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import androidx.glance.appwidget.GlanceAppWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -15,10 +16,21 @@ import tr.sinavtakip.data.WidgetSelections
 /** Uygulamanın içinden widget'ı doğrudan ana ekrana ekler. */
 object WidgetPinner {
 
-    enum class Kind(val receiver: Class<*>) {
-        COUNTDOWN(CountdownWidgetReceiver::class.java),
-        UPCOMING(UpcomingWidgetReceiver::class.java),
-        OPEN(OpenApplicationsWidgetReceiver::class.java),
+    enum class Kind(val receiver: Class<*>, val factory: () -> GlanceAppWidget) {
+        COUNTDOWN(CountdownWidgetReceiver::class.java, ::CountdownWidget),
+        UPCOMING(UpcomingWidgetReceiver::class.java, ::UpcomingWidget),
+        OPEN(OpenApplicationsWidgetReceiver::class.java, ::OpenApplicationsWidget),
+        MULTI(MultiCountdownWidgetReceiver::class.java, ::MultiCountdownWidget),
+        ALARM(AlarmWidgetReceiver::class.java, ::AlarmWidget),
+        CALENDAR(CalendarWidgetReceiver::class.java, ::CalendarWidget),
+        GOAL(DailyGoalWidgetReceiver::class.java, ::DailyGoalWidget),
+        QUICK(QuickAddWidgetReceiver::class.java, ::QuickAddWidget),
+        TIMER(TimerWidgetReceiver::class.java, ::TimerWidget),
+        WEEKLY(WeeklyWidgetReceiver::class.java, ::WeeklyWidget);
+
+        companion object {
+            fun ofProvider(className: String): Kind? = entries.firstOrNull { it.receiver.name == className }
+        }
     }
 
     fun isSupported(context: Context): Boolean =
@@ -61,12 +73,7 @@ class PinnedReceiver : BroadcastReceiver() {
         val result = goAsync()
         CoroutineScope(Dispatchers.Default).launch {
             try {
-                val widget = when (kind) {
-                    WidgetPinner.Kind.COUNTDOWN -> CountdownWidget()
-                    WidgetPinner.Kind.UPCOMING -> UpcomingWidget()
-                    WidgetPinner.Kind.OPEN -> OpenApplicationsWidget()
-                }
-                WidgetData.refresh(context, id, widget)
+                WidgetData.refresh(context, id, kind.factory())
             } catch (_: Exception) {
                 // Widget henüz hazır değilse bir sonraki güncellemede seçim uygulanır.
             } finally {

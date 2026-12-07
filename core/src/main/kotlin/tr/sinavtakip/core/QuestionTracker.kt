@@ -11,18 +11,38 @@ data class QuestionEntry(
     val correct: Int,
     val wrong: Int,
     val blank: Int = 0,
+    /** Widget'tan doğru/yanlış ayrımı yapılmadan eklenen soru sayısı. */
+    val quick: Int = 0,
 ) {
-    val solved: Int get() = correct + wrong + blank
+    val solved: Int get() = correct + wrong + blank + quick
+    /** Doğru/yanlış/boş olarak işaretlenmiş soru sayısı (doğru oranının paydası). */
+    val marked: Int get() = correct + wrong + blank
 }
 
 /** Ders bazında toplam. */
-data class SubjectStat(val subject: String, val solved: Int, val correct: Int, val wrong: Int, val lastDay: LocalDate?) {
-    /** Doğru oranı (0..1); hiç soru yoksa null. */
-    val accuracy: Double? get() = if (solved == 0) null else correct.toDouble() / solved
+data class SubjectStat(
+    val subject: String,
+    val solved: Int,
+    val correct: Int,
+    val wrong: Int,
+    val lastDay: LocalDate?,
+    val marked: Int = solved,
+) {
+    /** Doğru oranı (0..1); işaretli soru yoksa null. */
+    val accuracy: Double? get() = if (marked == 0) null else correct.toDouble() / marked
 }
 
 /** Bir günün özeti. */
-data class DaySummary(val date: LocalDate, val solved: Int, val correct: Int, val wrong: Int, val subjects: Map<String, Int>)
+data class DaySummary(
+    val date: LocalDate,
+    val solved: Int,
+    val correct: Int,
+    val wrong: Int,
+    val subjects: Map<String, Int>,
+    val marked: Int = solved,
+) {
+    val accuracy: Double? get() = if (marked == 0) null else correct.toDouble() / marked
+}
 
 /** Koçun tek bir önerisi. */
 data class CoachTip(val emoji: String, val title: String, val text: String)
@@ -55,6 +75,7 @@ object QuestionTracker {
             correct = list.sumOf { it.correct },
             wrong = list.sumOf { it.wrong },
             subjects = list.groupBy { it.subject }.mapValues { (_, v) -> v.sumOf { it.solved } },
+            marked = list.sumOf { it.marked },
         )
     }
 
@@ -78,6 +99,7 @@ object QuestionTracker {
                 correct = list.sumOf { it.correct },
                 wrong = list.sumOf { it.wrong },
                 lastDay = entries.filter { it.subject == name }.maxOfOrNull { it.date },
+                marked = list.sumOf { it.marked },
             )
         }
     }
@@ -119,7 +141,7 @@ object QuestionTracker {
         }
 
         // 2) En zayıf ders (son 7 günde en az 20 soru çözülenler arasında)
-        val weakest = week.filter { it.solved >= 20 }.minByOrNull { it.accuracy ?: 1.0 }
+        val weakest = week.filter { it.marked >= 20 }.minByOrNull { it.accuracy ?: 1.0 }
         if (weakest != null && (weakest.accuracy ?: 1.0) < 0.7) {
             val pct = ((weakest.accuracy ?: 0.0) * 100).roundToInt()
             tips += CoachTip(
@@ -165,12 +187,14 @@ object QuestionTracker {
     // ---- Kayıt biçimi: tarih|ders|doğru|yanlış|boş ; ... ----
 
     fun encode(entries: List<QuestionEntry>): String =
-        entries.joinToString(";") { "${it.date}|${it.subject.replace('|', '/').replace(';', ',')}|${it.correct}|${it.wrong}|${it.blank}" }
+        entries.joinToString(";") { "${it.date}|${it.subject.replace('|', '/').replace(';', ',')}|${it.correct}|${it.wrong}|${it.blank}|${it.quick}" }
 
     fun decode(text: String): List<QuestionEntry> =
         text.split(';').mapNotNull { row ->
             val p = row.split('|')
-            if (p.size != 5) return@mapNotNull null
-            runCatching { QuestionEntry(LocalDate.parse(p[0]), p[1], p[2].toInt(), p[3].toInt(), p[4].toInt()) }.getOrNull()
+            if (p.size !in 5..6) return@mapNotNull null
+            runCatching {
+                QuestionEntry(LocalDate.parse(p[0]), p[1], p[2].toInt(), p[3].toInt(), p[4].toInt(), p.getOrNull(5)?.toInt() ?: 0)
+            }.getOrNull()
         }
 }

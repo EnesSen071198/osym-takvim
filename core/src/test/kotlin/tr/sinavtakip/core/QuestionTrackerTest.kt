@@ -47,8 +47,44 @@ class QuestionTrackerTest {
         assertTrue(tips.any { it.title.contains("3 gündür") })
     }
 
+    @Test fun quickEntriesCountButDoNotChangeAccuracy() {
+        val list = entries + QuestionEntry(today, "Matematik", 0, 0, 0, quick = 25)
+        assertEquals(90, QuestionTracker.day(list, today).solved)
+        val mat = QuestionTracker.bySubject(list, listOf("Matematik")).first { it.subject == "Matematik" }
+        assertEquals(100, mat.solved)
+        assertEquals(40.0 / 75, mat.accuracy!!, 0.0001)
+        assertEquals(list, QuestionTracker.decode(QuestionTracker.encode(list)))
+        // Eski 5 alanlı kayıtlar da okunur.
+        assertEquals(listOf(QuestionEntry(today, "Tarih", 1, 2, 3)), QuestionTracker.decode("$today|Tarih|1|2|3"))
+    }
+
     @Test fun encodeDecode() {
         assertEquals(entries, QuestionTracker.decode(QuestionTracker.encode(entries)))
         assertEquals(emptyList<QuestionEntry>(), QuestionTracker.decode(""))
+    }
+}
+
+class WidgetLogicTest {
+    private val exam = Exam(
+        id = "x", name = "Deneme", examDates = listOf(LocalDate.of(2027, 3, 20)),
+        applicationStart = LocalDate.of(2027, 2, 25), applicationEnd = LocalDate.of(2027, 3, 3),
+        lateStart = null, lateEnd = null, result = LocalDate.of(2027, 4, 10), note = null, tags = emptySet(),
+    )
+
+    @Test fun calendar() {
+        val m = MonthCalendar.marks(listOf(exam), java.time.YearMonth.of(2027, 3))
+        assertEquals(setOf(DayMark.APPLICATION), m[LocalDate.of(2027, 3, 1)])
+        assertEquals(setOf(DayMark.EXAM), m[LocalDate.of(2027, 3, 20)])
+        assertEquals(null, m[LocalDate.of(2027, 3, 4)])
+        val grid = MonthCalendar.grid(java.time.YearMonth.of(2027, 3))
+        assertEquals(LocalDate.of(2027, 3, 1), grid[0][0]) // 1 Mart 2027 Pazartesi
+        assertTrue(grid.all { it.size == 7 })
+    }
+
+    @Test fun alarm() {
+        assertEquals(ApplicationAlert.Level.URGENT, ApplicationAlarm.of(exam, LocalDate.of(2027, 3, 1)).level)
+        assertEquals(ApplicationAlert.Level.OPEN, ApplicationAlarm.of(exam, LocalDate.of(2027, 2, 25)).level)
+        assertEquals(ApplicationAlert.Level.SOON, ApplicationAlarm.of(exam, LocalDate.of(2027, 2, 1)).level)
+        assertEquals(ApplicationAlert.Level.NONE, ApplicationAlarm.of(exam, LocalDate.of(2027, 3, 10)).level)
     }
 }

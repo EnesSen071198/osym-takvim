@@ -194,7 +194,7 @@ class OpenApplicationsWidgetReceiver : GlanceAppWidgetReceiver() {
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun WidgetFrame(title: String, content: @Composable () -> Unit) {
+internal fun WidgetFrame(title: String, content: @Composable () -> Unit) {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
@@ -213,7 +213,7 @@ private fun WidgetFrame(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun RowItem(row: WidgetRow, compact: Boolean) {
+internal fun RowItem(row: WidgetRow, compact: Boolean) {
     Row(
         modifier = GlanceModifier
             .fillMaxWidth()
@@ -260,6 +260,6 @@ private fun RowItem(row: WidgetRow, compact: Boolean) {
 }
 
 @Composable
-private fun EmptyText(text: String) {
+internal fun EmptyText(text: String) {
     Text(text, style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 12.sp))
 }
