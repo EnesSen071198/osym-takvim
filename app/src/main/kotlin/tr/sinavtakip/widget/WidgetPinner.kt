@@ -7,7 +7,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import androidx.glance.appwidget.GlanceAppWidgetManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -62,12 +61,12 @@ class PinnedReceiver : BroadcastReceiver() {
         val result = goAsync()
         CoroutineScope(Dispatchers.Default).launch {
             try {
-                val glanceId = GlanceAppWidgetManager(context).getGlanceIdBy(id)
-                when (kind) {
-                    WidgetPinner.Kind.COUNTDOWN -> CountdownWidget().update(context, glanceId)
-                    WidgetPinner.Kind.UPCOMING -> UpcomingWidget().update(context, glanceId)
-                    WidgetPinner.Kind.OPEN -> OpenApplicationsWidget().update(context, glanceId)
+                val widget = when (kind) {
+                    WidgetPinner.Kind.COUNTDOWN -> CountdownWidget()
+                    WidgetPinner.Kind.UPCOMING -> UpcomingWidget()
+                    WidgetPinner.Kind.OPEN -> OpenApplicationsWidget()
                 }
+                WidgetData.refresh(context, id, widget)
             } catch (_: Exception) {
                 // Widget henüz hazır değilse bir sonraki güncellemede seçim uygulanır.
             } finally {

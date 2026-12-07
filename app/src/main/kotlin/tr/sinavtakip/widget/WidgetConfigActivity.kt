@@ -41,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import tr.sinavtakip.core.Exam
@@ -101,8 +100,7 @@ class WidgetConfigActivity : ComponentActivity() {
 
     private suspend fun save(appWidgetId: Int, selection: Set<String>?, single: Boolean) {
         WidgetSelections.set(this, appWidgetId, selection)
-        val glanceId = GlanceAppWidgetManager(this).getGlanceIdBy(appWidgetId)
-        if (single) CountdownWidget().update(this, glanceId) else UpcomingWidget().update(this, glanceId)
+        WidgetData.refresh(this, appWidgetId, if (single) CountdownWidget() else UpcomingWidget())
         setResult(Activity.RESULT_OK, resultIntent(appWidgetId))
         finish()
     }

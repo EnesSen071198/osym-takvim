@@ -1,7 +1,11 @@
 package tr.sinavtakip.widget
 
 import android.content.Context
-import androidx.glance.appwidget.updateAll
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.glance.GlanceId
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.state.updateAppWidgetState
 import tr.sinavtakip.core.Exam
 import tr.sinavtakip.core.ExamStatus
 import tr.sinavtakip.core.NextEvent
@@ -21,6 +25,18 @@ data class Countdown(val name: String, val label: String, val days: Long, val da
  * 1) Widget eklenirken seçilen sınavlar, 2) ★ ile takip edilenler, 3) tüm sınavlar.
  */
 object WidgetData {
+
+    /** Widget durumundaki sürüm anahtarı; her değişince widget yeniden çizilir. */
+    val VERSION = longPreferencesKey("surum")
+
+    /** Widget'ı güncel verilerle (seçim, ★) yeniden çizer. Oturum açıkken de çalışır. */
+    suspend fun refresh(context: Context, glanceId: GlanceId, widget: GlanceAppWidget) {
+        updateAppWidgetState(context, glanceId) { it[VERSION] = System.nanoTime() }
+        widget.update(context, glanceId)
+    }
+
+    suspend fun refresh(context: Context, appWidgetId: Int, widget: GlanceAppWidget) =
+        refresh(context, GlanceAppWidgetManager(context).getGlanceIdBy(appWidgetId), widget)
 
     private fun shortName(exam: Exam): String = exam.name.replace(Regex("^\\d{4}-"), "")
 
@@ -93,7 +109,8 @@ object WidgetData {
 }
 
 suspend fun refreshAllWidgets(context: Context) {
-    UpcomingWidget().updateAll(context)
-    CountdownWidget().updateAll(context)
-    OpenApplicationsWidget().updateAll(context)
+    val manager = GlanceAppWidgetManager(context)
+    listOf(UpcomingWidget(), CountdownWidget(), OpenApplicationsWidget()).forEach { widget ->
+        manager.getGlanceIds(widget::class.java).forEach { id -> WidgetData.refresh(context, id, widget) }
+    }
 }
