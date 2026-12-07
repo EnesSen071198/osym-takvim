@@ -72,7 +72,7 @@ import kotlin.math.roundToInt
 
 private val TR_LOCALE = Locale.forLanguageTag("tr-TR")
 
-private enum class GoalTab(val label: String) { TODAY("Bugün"), STATS("Analiz"), TIMER("Sayaç") }
+private enum class GoalTab(val label: String) { TODAY("Bugün"), STATS("Analiz"), TIMER("Sayaç"), WIDGETS("Widget") }
 
 @Composable
 fun GoalScreen(onOpenCalendar: () -> Unit) {
@@ -84,6 +84,7 @@ fun GoalScreen(onOpenCalendar: () -> Unit) {
     val target = exams.firstOrNull { it.id == s.targetId }
     val subjects = remember(target?.id) { Subjects.forCategory(target?.category) }
     var picking by remember { mutableStateOf(false) }
+    val widgetHost = rememberWidgetHost()
     var tabName by rememberSaveable { mutableStateOf(GoalTab.TODAY.name) }
     val tab = GoalTab.valueOf(tabName)
 
@@ -161,6 +162,7 @@ fun GoalScreen(onOpenCalendar: () -> Unit) {
                     )
                 }
             }
+            GoalTab.WIDGETS -> widgetItems(widgetHost)
         }
     }
 
@@ -196,7 +198,7 @@ private fun Hero(
 ) {
     val accent = target?.category?.color() ?: Brand.indigo
     ScreenHeader(
-        title = "Hedefim",
+        title = "Çalışmalarım",
         subtitle = target?.name ?: "Hazırlandığın sınavı seç, koçun ona göre plan yapsın.",
         colors = listOf(accent, Brand.violet),
     ) {

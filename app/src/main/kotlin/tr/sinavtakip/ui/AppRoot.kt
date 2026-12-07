@@ -2,6 +2,7 @@ package tr.sinavtakip.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -11,6 +12,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,11 +23,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,7 +43,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -49,14 +55,13 @@ private data class Tab(val label: String, val icon: ImageVector, val color: Colo
 
 private val TABS = listOf(
     Tab("Takvim", Icons.Filled.DateRange, Brand.indigo),
-    Tab("Hedef", Icons.Filled.Star, Brand.violet),
+    Tab("Çalışmalarım", Icons.Filled.Star, Brand.violet),
     Tab("Puan", Icons.Filled.Edit, Brand.pink),
-    Tab("Widget", Icons.Filled.Home, Brand.teal),
 )
 
 @Composable
 fun AppRoot(initialTab: Int = 0) {
-    var tab by rememberSaveable { mutableIntStateOf(initialTab.coerceIn(0, 3)) }
+    var tab by rememberSaveable { mutableIntStateOf(initialTab.coerceIn(0, TABS.lastIndex)) }
     Scaffold(
         bottomBar = { BottomBar(selected = tab, onSelect = { tab = it }) },
     ) { padding ->
@@ -64,21 +69,20 @@ fun AppRoot(initialTab: Int = 0) {
             when (tab) {
                 0 -> ExamListScreen(onMakeTarget = { tab = 1 })
                 1 -> GoalScreen(onOpenCalendar = { tab = 0 })
-                2 -> ScoreScreen()
-                else -> WidgetScreen()
+                else -> ScoreScreen()
             }
         }
     }
 }
 
-/** Yüzen, hap şeklinde alt menü: seçili sekme renklenir ve adını gösterir. */
+/** Yüzen alt menü: solda Takvim, sağda Puan, ortada büyük "Çalışmalarım" düğmesi. */
 @Composable
 private fun BottomBar(selected: Int, onSelect: (Int) -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(start = 16.dp, end = 16.dp, bottom = 10.dp, top = 26.dp),
     ) {
         Surface(
             shape = RoundedCornerShape(30.dp),
@@ -89,14 +93,48 @@ private fun BottomBar(selected: Int, onSelect: (Int) -> Unit) {
         ) {
             Row(
                 Modifier.padding(6.dp).height(52.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TABS.forEachIndexed { i, t ->
-                    BarItem(t, selected == i, Modifier.weight(if (selected == i) 1.6f else 1f)) { onSelect(i) }
-                }
+                BarItem(TABS[0], selected == 0, Modifier.weight(1f)) { onSelect(0) }
+                Spacer(Modifier.width(104.dp))
+                BarItem(TABS[2], selected == 2, Modifier.weight(1f)) { onSelect(2) }
             }
         }
+        CenterButton(TABS[1], selected == 1, Modifier.align(Alignment.TopCenter)) { onSelect(1) }
+    }
+}
+
+@Composable
+private fun CenterButton(tab: Tab, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val scale by animateFloatAsState(if (selected) 1.08f else 1f, label = "scale")
+    Column(
+        modifier
+            .offset(y = (-24).dp)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            ),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier
+                .size(62.dp)
+                .scale(scale)
+                .shadow(10.dp, CircleShape)
+                .clip(CircleShape)
+                .background(Brush.linearGradient(listOf(Brand.indigo, Brand.violet, Brand.pink))),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(tab.icon, contentDescription = tab.label, tint = Color.White, modifier = Modifier.size(30.dp))
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            tab.label,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.Black else FontWeight.SemiBold,
+            color = if (selected) tab.color else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

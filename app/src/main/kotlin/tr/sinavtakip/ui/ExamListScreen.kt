@@ -252,7 +252,7 @@ private fun Header(today: LocalDate, hero: Pair<Exam, NextEvent>?) {
                 color = Color.White.copy(alpha = 0.8f),
                 style = MaterialTheme.typography.labelLarge,
             )
-            Text("Sınav Takip", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+            Text("Odak", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
             Spacer(Modifier.height(16.dp))
             Box(
                 Modifier
@@ -471,10 +471,10 @@ private fun ExamCard(
                         val ok = WidgetPinner.pin(context, WidgetPinner.Kind.COUNTDOWN, setOf(exam.id))
                         android.widget.Toast.makeText(
                             context,
-                            if (ok) "Açılan pencerede \"Ekle\"ye bas." else "Ana ekranda uzun bas > Widget'lar > Sınav Takip",
+                            if (ok) "Açılan pencerede \"Ekle\"ye bas." else "Ana ekranda uzun bas > Widget'lar > Odak",
                             android.widget.Toast.LENGTH_LONG,
                         ).show()
-                    }) { Text("📱 Widget'a ekle") }
+                    }) { Text("📱 Widget") }
                 }
             }
             Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.Center) {

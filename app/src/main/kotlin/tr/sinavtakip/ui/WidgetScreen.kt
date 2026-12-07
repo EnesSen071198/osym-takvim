@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -43,9 +43,16 @@ import tr.sinavtakip.data.Favorites
 import tr.sinavtakip.widget.WidgetPinner
 import java.time.LocalDate
 
-/** Widget çeşitleri ve uygulamanın içinden ana ekrana ekleme. */
+/** Widget eklemek için gereken her şey: destek bilgisi, ekleme ve sınav seçici. */
+class WidgetHost internal constructor(
+    val supported: Boolean,
+    val pin: (WidgetPinner.Kind, Set<String>?) -> Unit,
+    val pick: (WidgetPinner.Kind) -> Unit,
+)
+
+/** Çağrıldığı yerde sınav seçici penceresini de gösterir. */
 @Composable
-fun WidgetScreen() {
+fun rememberWidgetHost(): WidgetHost {
     val context = LocalContext.current
     val today = remember { LocalDate.now() }
     val exams = remember { ExamRepository.catalog(context).exams.filterNot { ExamStatus.isPast(it, today) } }
@@ -59,145 +66,6 @@ fun WidgetScreen() {
             if (ok) "Açılan pencerede \"Ekle\"ye bas, widget ana ekrana yerleşir." else MANUAL_HINT,
             Toast.LENGTH_LONG,
         ).show()
-    }
-
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
-        item {
-            ScreenHeader(
-                title = "Widget'lar",
-                subtitle = "Çalışma Odam ve sınav widget'larını tek dokunuşla ana ekranına ekle.",
-                colors = listOf(Brand.teal, Brand.indigo),
-            )
-        }
-        if (!supported) {
-            item {
-                Surface(
-                    shape = RoundedCornerShape(18.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    modifier = Modifier.padding(16.dp),
-                ) { Text("ℹ️ $MANUAL_HINT", Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall) }
-            }
-        }
-        item { SectionTitle("🏠 Çalışma Odam", "Her gün baktığın çalışma widget'ları") }
-        item {
-            WidgetCard(
-                title = "Bugünkü soru hedefi",
-                description = "Bugün kaç soru çözdüğün, serin ve koçun önerisi. Dokununca Hedef ekranı açılır.",
-                accent = Brand.indigo,
-                preview = { GoalPreview() },
-                primary = "Ana ekrana ekle" to { pin(WidgetPinner.Kind.GOAL, null) },
-                secondary = null,
-                enabled = supported,
-            )
-        }
-        item {
-            WidgetCard(
-                title = "Hızlı soru ekle",
-                description = "Ders seç, +5 / +10 / +20 / +40 ile uygulamayı açmadan soru ekle.",
-                accent = Brand.indigo,
-                preview = { QuickPreview() },
-                primary = "Ana ekrana ekle" to { pin(WidgetPinner.Kind.QUICK, null) },
-                secondary = null,
-                enabled = supported,
-            )
-        }
-        item {
-            WidgetCard(
-                title = "Çalışma sayacı",
-                description = "Tek dokunuşla başlat ve durdur. Süre Hedef ekranına kaydedilir.",
-                accent = Brand.violet,
-                preview = { TimerPreview() },
-                primary = "Ana ekrana ekle" to { pin(WidgetPinner.Kind.TIMER, null) },
-                secondary = null,
-                enabled = supported,
-            )
-        }
-        item {
-            WidgetCard(
-                title = "Haftalık ilerleme",
-                description = "Son 7 günde çözdüğün soruların grafiği.",
-                accent = Brand.indigo,
-                preview = { WeeklyPreview() },
-                primary = "Ana ekrana ekle" to { pin(WidgetPinner.Kind.WEEKLY, null) },
-                secondary = null,
-                enabled = supported,
-            )
-        }
-        item { SectionTitle("📅 Sınav widget'ları", "Seçtiğin sınavlar ve tarihler") }
-        item {
-            WidgetCard(
-                title = "Geri sayım",
-                description = "Tek bir sınava kalan günü büyük olarak gösterir. 2×2 boyutunda.",
-                accent = Brand.indigo,
-                preview = { CountdownPreview() },
-                primary = "Sınav seç ve ekle" to { picker = WidgetPinner.Kind.COUNTDOWN },
-                secondary = "★ En yakın takip ettiğim" to { pin(WidgetPinner.Kind.COUNTDOWN, null) },
-                enabled = supported,
-            )
-        }
-        item {
-            WidgetCard(
-                title = "Çoklu geri sayım",
-                description = "3 sınava kadar yan yana, her biri kendi kategori renginde.",
-                accent = Brand.pink,
-                preview = { MultiPreview() },
-                primary = "Sınavları seç ve ekle" to { picker = WidgetPinner.Kind.MULTI },
-                secondary = "★ Takip ettiklerim" to { pin(WidgetPinner.Kind.MULTI, null) },
-                enabled = supported,
-            )
-        }
-        item {
-            WidgetCard(
-                title = "Sınav listesi",
-                description = "Seçtiğin sınavları tarih sırasıyla, kalan günleriyle listeler. 3×2 boyutunda.",
-                accent = Brand.violet,
-                preview = { ListPreview(listOf("KPSS A Grubu" to "41 gün", "YDS 1" to "68 gün", "ALES 2" to "112 gün")) },
-                primary = "Sınavları seç ve ekle" to { picker = WidgetPinner.Kind.UPCOMING },
-                secondary = "★ Takip ettiklerim" to { pin(WidgetPinner.Kind.UPCOMING, null) },
-                enabled = supported,
-            )
-        }
-        item {
-            WidgetCard(
-                title = "Başvuru alarmı",
-                description = "Takip ettiğin sınavların başvurusu açılınca yeşil, son 3 gün kalınca kırmızı olur.",
-                accent = Color(0xFFDC2626),
-                preview = { AlarmPreview() },
-                primary = "Ana ekrana ekle" to { pin(WidgetPinner.Kind.ALARM, null) },
-                secondary = null,
-                enabled = supported,
-            )
-        }
-        item {
-            WidgetCard(
-                title = "Başvurusu açık",
-                description = "Başvurusu şu an açık olan tüm sınavları son güne göre sıralar.",
-                accent = Brand.teal,
-                preview = { ListPreview(listOf("e-YDS 3" to "son 4 gün", "DGS" to "son 9 gün")) },
-                primary = "Ana ekrana ekle" to { pin(WidgetPinner.Kind.OPEN, null) },
-                secondary = null,
-                enabled = supported,
-            )
-        }
-        item {
-            WidgetCard(
-                title = "Aylık takvim",
-                description = "Sınav (kırmızı), başvuru (yeşil) ve sonuç (mavi) günleri ay görünümünde. ◀ ▶ ile ay değiştir.",
-                accent = Brand.orange,
-                preview = { CalendarPreview() },
-                primary = "Ana ekrana ekle" to { pin(WidgetPinner.Kind.CALENDAR, null) },
-                secondary = null,
-                enabled = supported,
-            )
-        }
-        item {
-            Text(
-                "Eklediğin widget'a ana ekranda uzun basıp \"Ayarla\" diyerek sınav seçimini sonradan da değiştirebilirsin.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-            )
-        }
     }
 
     picker?.let { kind ->
@@ -221,10 +89,144 @@ fun WidgetScreen() {
             },
         )
     }
+    return WidgetHost(supported, ::pin) { picker = it }
+}
+
+/** Çalışmalarım > Widget'lar sekmesinin içeriği. */
+fun LazyListScope.widgetItems(host: WidgetHost) {
+    if (!host.supported) {
+        item {
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                modifier = Modifier.padding(16.dp),
+            ) { Text("ℹ️ $MANUAL_HINT", Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall) }
+        }
+    }
+    item { SectionTitle("📚 Çalışma widget'ları", "Soru hedefin, sayacın ve ilerlemen ana ekranda") }
+    item {
+        WidgetCard(
+            title = "Bugünkü soru hedefi",
+            description = "Bugün kaç soru çözdüğün, serin ve koçun önerisi. Dokununca Çalışmalarım açılır.",
+            accent = Brand.indigo,
+            preview = { GoalPreview() },
+            primary = "Ana ekrana ekle" to { host.pin(WidgetPinner.Kind.GOAL, null) },
+            secondary = null,
+            enabled = host.supported,
+        )
+    }
+    item {
+        WidgetCard(
+            title = "Hızlı soru ekle",
+            description = "Ders seç, +5 / +10 / +20 / +40 ile uygulamayı açmadan soru ekle.",
+            accent = Brand.indigo,
+            preview = { QuickPreview() },
+            primary = "Ana ekrana ekle" to { host.pin(WidgetPinner.Kind.QUICK, null) },
+            secondary = null,
+            enabled = host.supported,
+        )
+    }
+    item {
+        WidgetCard(
+            title = "Çalışma sayacı",
+            description = "Tek dokunuşla başlat ve durdur. Süre Hedef ekranına kaydedilir.",
+            accent = Brand.violet,
+            preview = { TimerPreview() },
+            primary = "Ana ekrana ekle" to { host.pin(WidgetPinner.Kind.TIMER, null) },
+            secondary = null,
+            enabled = host.supported,
+        )
+    }
+    item {
+        WidgetCard(
+            title = "Haftalık ilerleme",
+            description = "Son 7 günde çözdüğün soruların grafiği.",
+            accent = Brand.indigo,
+            preview = { WeeklyPreview() },
+            primary = "Ana ekrana ekle" to { host.pin(WidgetPinner.Kind.WEEKLY, null) },
+            secondary = null,
+            enabled = host.supported,
+        )
+    }
+    item { SectionTitle("📅 Sınav widget'ları", "Seçtiğin sınavlar ve tarihler") }
+    item {
+        WidgetCard(
+            title = "Geri sayım",
+            description = "Tek bir sınava kalan günü büyük olarak gösterir. 2×2 boyutunda.",
+            accent = Brand.indigo,
+            preview = { CountdownPreview() },
+            primary = "Sınav seç ve ekle" to { host.pick(WidgetPinner.Kind.COUNTDOWN) },
+            secondary = "★ En yakın takip ettiğim" to { host.pin(WidgetPinner.Kind.COUNTDOWN, null) },
+            enabled = host.supported,
+        )
+    }
+    item {
+        WidgetCard(
+            title = "Çoklu geri sayım",
+            description = "3 sınava kadar yan yana, her biri kendi kategori renginde.",
+            accent = Brand.pink,
+            preview = { MultiPreview() },
+            primary = "Sınavları seç ve ekle" to { host.pick(WidgetPinner.Kind.MULTI) },
+            secondary = "★ Takip ettiklerim" to { host.pin(WidgetPinner.Kind.MULTI, null) },
+            enabled = host.supported,
+        )
+    }
+    item {
+        WidgetCard(
+            title = "Sınav listesi",
+            description = "Seçtiğin sınavları tarih sırasıyla, kalan günleriyle listeler. 3×2 boyutunda.",
+            accent = Brand.violet,
+            preview = { ListPreview(listOf("KPSS A Grubu" to "41 gün", "YDS 1" to "68 gün", "ALES 2" to "112 gün")) },
+            primary = "Sınavları seç ve ekle" to { host.pick(WidgetPinner.Kind.UPCOMING) },
+            secondary = "★ Takip ettiklerim" to { host.pin(WidgetPinner.Kind.UPCOMING, null) },
+            enabled = host.supported,
+        )
+    }
+    item {
+        WidgetCard(
+            title = "Başvuru alarmı",
+            description = "Takip ettiğin sınavların başvurusu açılınca yeşil, son 3 gün kalınca kırmızı olur.",
+            accent = Color(0xFFDC2626),
+            preview = { AlarmPreview() },
+            primary = "Ana ekrana ekle" to { host.pin(WidgetPinner.Kind.ALARM, null) },
+            secondary = null,
+            enabled = host.supported,
+        )
+    }
+    item {
+        WidgetCard(
+            title = "Başvurusu açık",
+            description = "Başvurusu şu an açık olan tüm sınavları son güne göre sıralar.",
+            accent = Brand.teal,
+            preview = { ListPreview(listOf("e-YDS 3" to "son 4 gün", "DGS" to "son 9 gün")) },
+            primary = "Ana ekrana ekle" to { host.pin(WidgetPinner.Kind.OPEN, null) },
+            secondary = null,
+            enabled = host.supported,
+        )
+    }
+    item {
+        WidgetCard(
+            title = "Aylık takvim",
+            description = "Sınav (kırmızı), başvuru (yeşil) ve sonuç (mavi) günleri ay görünümünde. ◀ ▶ ile ay değiştir.",
+            accent = Brand.orange,
+            preview = { CalendarPreview() },
+            primary = "Ana ekrana ekle" to { host.pin(WidgetPinner.Kind.CALENDAR, null) },
+            secondary = null,
+            enabled = host.supported,
+        )
+    }
+    item {
+        Text(
+            "Eklediğin widget'a ana ekranda uzun basıp \"Ayarla\" diyerek sınav seçimini sonradan da değiştirebilirsin.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+        )
+    }
 }
 
 private const val MANUAL_HINT =
-    "Başlatıcın doğrudan eklemeyi desteklemiyor. Ana ekranda boş bir yere uzun bas > Widget'lar > Sınav Takip."
+    "Başlatıcın doğrudan eklemeyi desteklemiyor. Ana ekranda boş bir yere uzun bas > Widget'lar > Odak."
 
 @Composable
 private fun WidgetCard(
