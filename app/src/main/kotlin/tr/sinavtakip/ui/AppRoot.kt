@@ -73,7 +73,7 @@ private val TABS = listOf(
 const val TAB_STUDY = 2
 
 /** Menünün içerikle çakışan yüksekliği (çubuk + alt boşluk). */
-private val BAR_HEIGHT = 80.dp
+private val BAR_HEIGHT = 70.dp
 
 @Composable
 fun AppRoot(initialTab: Int = 0) {
@@ -120,15 +120,14 @@ private fun BottomBar(selected: Int, onSelect: (Int) -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(start = 12.dp, end = 12.dp, bottom = 10.dp, top = 30.dp),
+            .padding(top = 30.dp),
     ) {
         Surface(
-            shape = RoundedCornerShape(30.dp),
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
             modifier = Modifier
                 .fillMaxWidth()
-                .shadow(16.dp, RoundedCornerShape(30.dp), clip = false, spotColor = Brand.violet),
+                .shadow(12.dp, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), clip = false),
         ) {
             Box {
                 // İnce renkli üst şerit
@@ -139,7 +138,8 @@ private fun BottomBar(selected: Int, onSelect: (Int) -> Unit) {
                         .background(Brush.horizontalGradient(listOf(Brand.indigo, Brand.orange, Brand.violet, Brand.pink, Brand.teal))),
                 )
                 Row(
-                    Modifier.padding(horizontal = 4.dp, vertical = 6.dp).height(58.dp),
+                    // Menü sistem gezinme çubuğunun arkasına kadar uzanır, altta boşluk kalmaz.
+                    Modifier.navigationBarsPadding().padding(horizontal = 8.dp, vertical = 6.dp).height(58.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     BarItem(TABS[0], selected == 0, badge = openCount.takeIf { it > 0 }?.toString(), modifier = Modifier.weight(1f)) { onSelect(0) }
