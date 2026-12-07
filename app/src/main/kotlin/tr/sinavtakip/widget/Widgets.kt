@@ -17,6 +17,7 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
+import androidx.glance.currentState
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -51,9 +52,12 @@ class UpcomingWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM, TALL))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val selected = WidgetSelections.get(context, GlanceAppWidgetManager(context).getAppWidgetId(id))
-        val all = WidgetData.upcoming(context, LocalDate.now(), limit = 5, selected = selected)
+        val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
         provideContent {
+            // Veriyi kompozisyonun içinde oku: seçim değişince widget yeniden çizilsin.
+            currentState(WidgetData.VERSION)
+            val selected = WidgetSelections.get(context, appWidgetId)
+            val all = WidgetData.upcoming(context, LocalDate.now(), limit = 5, selected = selected)
             GlanceTheme {
                 val size = LocalSize.current
                 val rows = all.take(rowsFor(size.height.value))
@@ -83,9 +87,10 @@ class CountdownWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val selected = WidgetSelections.get(context, GlanceAppWidgetManager(context).getAppWidgetId(id))
-        val c = WidgetData.countdown(context, LocalDate.now(), selected)
+        val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
         provideContent {
+            currentState(WidgetData.VERSION)
+            val c = WidgetData.countdown(context, LocalDate.now(), WidgetSelections.get(context, appWidgetId))
             GlanceTheme {
                 Box(
                     modifier = GlanceModifier
@@ -155,10 +160,11 @@ class OpenApplicationsWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM, TALL))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val today = LocalDate.now()
-        val all = WidgetData.openApplications(context, today, limit = 5)
-        val next = WidgetData.nextOpening(context, today)
         provideContent {
+            currentState(WidgetData.VERSION)
+            val today = LocalDate.now()
+            val all = WidgetData.openApplications(context, today, limit = 5)
+            val next = WidgetData.nextOpening(context, today)
             GlanceTheme {
                 val size = LocalSize.current
                 val rows = all.take(rowsFor(size.height.value))
@@ -188,7 +194,7 @@ class OpenApplicationsWidgetReceiver : GlanceAppWidgetReceiver() {
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun WidgetFrame(title: String, content: @Composable () -> Unit) {
+internal fun WidgetFrame(title: String, content: @Composable () -> Unit) {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
@@ -207,7 +213,7 @@ private fun WidgetFrame(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun RowItem(row: WidgetRow, compact: Boolean) {
+internal fun RowItem(row: WidgetRow, compact: Boolean) {
     Row(
         modifier = GlanceModifier
             .fillMaxWidth()
@@ -254,6 +260,6 @@ private fun RowItem(row: WidgetRow, compact: Boolean) {
 }
 
 @Composable
-private fun EmptyText(text: String) {
+internal fun EmptyText(text: String) {
     Text(text, style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 12.sp))
 }

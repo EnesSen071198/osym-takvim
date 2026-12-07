@@ -1,4 +1,4 @@
-# Sınav Takip
+# Odak: Sınav Takvimi & Koç
 
 Merkezi sınavların (KPSS, YKS, ALES, YDS vb.) sınav, başvuru (normal ve geç) ve sonuç tarihlerini gösteren Android uygulaması. Ana ekran widget'ı ve bildirimler içerir.
 
@@ -22,7 +22,7 @@ Merkezi sınavların (KPSS, YKS, ALES, YDS vb.) sınav, başvuru (normal ve geç
 1. GitHub'da **Actions** sekmesinde son başarılı "Android" çalışmasını aç.
 2. **Artifacts** altından `sinav-takip-debug-apk` dosyasını indir, zip'ten çıkar.
 3. APK'yı telefona at, "Bilinmeyen kaynaklardan yükleme" iznini ver ve kur.
-4. Ana ekrana uzun bas → Widget'lar → **Sınav Takip** altından istediğin widget'ı seç.
+4. Ana ekrana uzun bas → Widget'lar → **Odak** altından istediğin widget'ı seç.
 
 ## Geliştirme
 - Kotlin, Jetpack Compose (Material 3), Glance (widget), WorkManager.

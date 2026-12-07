@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Odak: hedef halkaları, turuncu odak noktası ve parıltı -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FF000000"
-        android:fillType="evenOdd"
-        android:pathData="M41,37h26a7,7 0,0 1,7 7v24a7,7 0,0 1,-7 7h-26a7,7 0,0 1,-7 -7v-24a7,7 0,0 1,7 -7zM45.2,57.2l-2.4,2.4l8.2,8.2l15.8,-15.8l-2.4,-2.4l-13.4,13.4z" />
+        android:pathData="M54,54m-21,0a21,21 0,1 1,42 0a21,21 0,1 1,-42 0"
+        android:strokeWidth="5.5"
+        android:strokeColor="#FF000000"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,54m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0"
+        android:strokeWidth="4.5"
+        android:strokeColor="#FF000000"
+        android:fillColor="#00000000" />
     <path
         android:fillColor="#FF000000"
-        android:pathData="M42,31h4v10h-4zM62,31h4v10h-4z" />
+        android:pathData="M54,54m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M76,26.5 C76.88,31.12 76.88,31.12 81.5,32 C76.88,32.88 76.88,32.88 76,37.5 C75.12,32.88 75.12,32.88 70.5,32 C75.12,31.12 75.12,31.12 76,26.5z" />
 </vector>

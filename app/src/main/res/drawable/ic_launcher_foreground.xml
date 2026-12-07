@@ -1,31 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Odak: hedef halkaları, turuncu odak noktası ve parıltı -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Takvim kartı -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M41,37h26a7,7 0,0 1,7 7v24a7,7 0,0 1,-7 7h-26a7,7 0,0 1,-7 -7v-24a7,7 0,0 1,7 -7z" />
-    <!-- Başlık bandı -->
-    <path
-        android:fillColor="#FFDCE4FF"
-        android:pathData="M41,37h26a7,7 0,0 1,7 7v3h-40v-3a7,7 0,0 1,7 -7z" />
-    <!-- Halkalar -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M42,31h4v10h-4zM62,31h4v10h-4z" />
-    <!-- Onay işareti -->
-    <path
-        android:pathData="M44,60L51,67L65,53"
+        android:pathData="M54,54m-21,0a21,21 0,1 1,42 0a21,21 0,1 1,-42 0"
         android:strokeWidth="5.5"
-        android:strokeColor="#FF4F46E5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
+        android:strokeColor="#FFFFFFFF"
         android:fillColor="#00000000" />
-    <!-- Bildirim noktası -->
+    <path
+        android:pathData="M54,54m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0"
+        android:strokeWidth="4.5"
+        android:strokeColor="#CCFFFFFF"
+        android:fillColor="#00000000" />
     <path
         android:fillColor="#FFFF8A3D"
-        android:pathData="M74,38m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+        android:pathData="M54,54m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M76,26.5 C76.88,31.12 76.88,31.12 81.5,32 C76.88,32.88 76.88,32.88 76,37.5 C75.12,32.88 75.12,32.88 70.5,32 C75.12,31.12 75.12,31.12 76,26.5z" />
 </vector>

@@ -4,6 +4,8 @@ import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import tr.sinavtakip.core.QuestionEntry
+import tr.sinavtakip.core.QuestionTracker
 import java.time.LocalDate
 
 /** Hedef sınav modu: hedef sınav, haftalık hedef, çalışma kayıtları ve sayaç. */
@@ -14,6 +16,9 @@ data class StudyState(
     /** Sayaç çalışıyorsa başladığı an (epoch ms). */
     val runningSince: Long? = null,
     val lockScreen: Boolean = false,
+    /** Günlük soru kayıtları. */
+    val questions: List<QuestionEntry> = emptyList(),
+    val dailyQuestionGoal: Int = 100,
 )
 
 object StudyStore {
@@ -23,8 +28,13 @@ object StudyStore {
     private const val K_LOG = "kayitlar"
     private const val K_RUNNING = "sayac"
     private const val K_LOCK = "kilit-ekrani"
+    private const val K_QUESTIONS = "sorular"
+    private const val K_Q_GOAL = "gunluk-soru-hedefi"
 
     private val state = MutableStateFlow<StudyState?>(null)
+
+    /** Her değişiklikten sonra çağrılır (widget'ları yenilemek için). */
+    @Volatile var onChanged: ((Context) -> Unit)? = null
 
     fun flow(context: Context): StateFlow<StudyState?> {
         if (state.value == null) state.value = load(context)
@@ -49,6 +59,26 @@ object StudyStore {
         s.copy(runningSince = null, log = s.log.plusMinutes(LocalDate.now(), minutes))
     }
 
+    fun addQuestions(context: Context, subject: String, correct: Int, wrong: Int, blank: Int, day: LocalDate = LocalDate.now()) {
+        if (correct + wrong + blank <= 0) return
+        update(context) { it.copy(questions = it.questions + QuestionEntry(day, subject, correct, wrong, blank)) }
+    }
+
+    /** Widget'tan doğru/yanlış ayrımı olmadan soru ekler. */
+    fun addQuick(context: Context, subject: String, count: Int, day: LocalDate = LocalDate.now()) {
+        if (count <= 0) return
+        update(context) { it.copy(questions = it.questions + QuestionEntry(day, subject, 0, 0, 0, quick = count)) }
+    }
+
+    fun removeQuestions(context: Context, entry: QuestionEntry) =
+        update(context) { s ->
+            val i = s.questions.lastIndexOf(entry)
+            if (i < 0) s else s.copy(questions = s.questions.toMutableList().also { it.removeAt(i) })
+        }
+
+    fun setDailyQuestionGoal(context: Context, goal: Int) =
+        update(context) { it.copy(dailyQuestionGoal = goal.coerceIn(10, 1000)) }
+
     fun addMinutes(context: Context, minutes: Int) =
         update(context) { it.copy(log = it.log.plusMinutes(LocalDate.now(), minutes)) }
 
@@ -61,6 +91,7 @@ object StudyStore {
         val next = change(current(context))
         save(context, next)
         state.value = next
+        onChanged?.invoke(context.applicationContext)
     }
 
     private fun load(context: Context): StudyState {
@@ -79,6 +110,8 @@ object StudyStore {
             log = log,
             runningSince = p.getLong(K_RUNNING, 0L).takeIf { it > 0L },
             lockScreen = p.getBoolean(K_LOCK, false),
+            questions = QuestionTracker.decode(p.getString(K_QUESTIONS, "").orEmpty()),
+            dailyQuestionGoal = p.getInt(K_Q_GOAL, 100),
         )
     }
 
@@ -89,6 +122,8 @@ object StudyStore {
             .putString(K_LOG, s.log.entries.joinToString(";") { "${it.key}=${it.value}" })
             .putLong(K_RUNNING, s.runningSince ?: 0L)
             .putBoolean(K_LOCK, s.lockScreen)
+            .putString(K_QUESTIONS, QuestionTracker.encode(s.questions))
+            .putInt(K_Q_GOAL, s.dailyQuestionGoal)
             .apply()
     }
 

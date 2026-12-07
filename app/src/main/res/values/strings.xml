@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Sınav Takip</string>
+    <string name="app_name">Odak: Sınav Koçu</string>
     <string name="widget_upcoming">Yaklaşan sınavlar</string>
     <string name="widget_upcoming_desc">Takip ettiğin sınavlarda sıradaki tarihler</string>
     <string name="widget_countdown">Sınav geri sayımı</string>
@@ -7,4 +7,18 @@
     <string name="widget_open">Başvurusu açık sınavlar</string>
     <string name="widget_open_desc">Başvurusu açık sınavlar ve son günler</string>
     <string name="channel_name">Sınav hatırlatmaları</string>
+    <string name="widget_goal">Bugünkü soru hedefi</string>
+    <string name="widget_goal_desc">Günlük soru hedefin, serin ve koçun önerisi</string>
+    <string name="widget_quick">Hızlı soru ekle</string>
+    <string name="widget_quick_desc">Uygulamayı açmadan ders seçip soru ekle</string>
+    <string name="widget_timer">Çalışma sayacı</string>
+    <string name="widget_timer_desc">Tek dokunuşla çalışmayı başlat ve durdur</string>
+    <string name="widget_weekly">Haftalık ilerleme</string>
+    <string name="widget_weekly_desc">Son 7 günde çözdüğün sorular</string>
+    <string name="widget_multi">Çoklu geri sayım</string>
+    <string name="widget_multi_desc">3 sınava kadar yan yana geri sayım</string>
+    <string name="widget_alarm">Başvuru alarmı</string>
+    <string name="widget_alarm_desc">Takip ettiğin sınavların başvuru durumu</string>
+    <string name="widget_calendar">Aylık takvim</string>
+    <string name="widget_calendar_desc">Sınav, başvuru ve sonuç günleri ay görünümünde</string>
 </resources>

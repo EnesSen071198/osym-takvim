@@ -14,6 +14,11 @@ import tr.sinavtakip.ui.AppTheme
 
 class MainActivity : ComponentActivity() {
 
+    companion object {
+        /** Widget'tan açılırken gidilecek sekme (0 Takvim, 1 Denemeler, 2 Çalışmalarım, 3 Puan, 4 Odak). */
+        const val EXTRA_TAB = "sekme"
+    }
+
     private val askNotifications =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
@@ -26,7 +31,7 @@ class MainActivity : ComponentActivity() {
             askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         setContent {
-            AppTheme { AppRoot() }
+            AppTheme { AppRoot(initialTab = intent?.getIntExtra(EXTRA_TAB, 0) ?: 0) }
         }
     }
 }

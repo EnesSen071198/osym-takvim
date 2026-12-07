@@ -1,4 +1,4 @@
-# Sınav Takip: Google Play'e yükleme rehberi
+# Odak: Google Play'e yükleme rehberi
 
 Bu rehber, uygulamayı **kişisel geliştirici hesabıyla** Google Play'e yüklemek için gereken her şeyi sırasıyla anlatır. Kurallar Aralık 2026 itibarıyla doğrulandı.
 
@@ -36,16 +36,16 @@ Bu rehber, uygulamayı **kişisel geliştirici hesabıyla** Google Play'e yükle
 Play, uygulamanın gizlilik politikasının **herkese açık bir web adresinde** olmasını ister. Repo özel olduğu için GitHub Pages ücretsiz planda çalışmaz. En kolay yol:
 
 1. https://sites.google.com > **Boş site** oluştur.
-2. Başlık: `Sınav Takip – Gizlilik Politikası`.
+2. Başlık: `Odak – Gizlilik Politikası`.
 3. `docs/gizlilik-politikasi.html` içindeki metni kopyala ve yapıştır. `ILETISIM_EPOSTASI` yazan yere destek e-postanı yaz.
-4. Sağ üstten **Yayınla**'ya bas, adres seç (ör. `sites.google.com/view/sinavtakip-gizlilik`).
+4. Sağ üstten **Yayınla**'ya bas, adres seç (ör. `sites.google.com/view/odak-gizlilik`).
 5. Bu adresi bir kenara yaz, Bölüm 4'te gerekecek.
 
 ---
 
 ## 3. Uygulamayı oluştur
 Play Console > **Uygulama oluştur (Create app)**:
-- Uygulama adı: `Sınav Takip - Sınav Takvimi`
+- Uygulama adı: `Odak: Sınav Takvimi & Koç`
 - Varsayılan dil: **Türkçe – tr-TR**
 - Uygulama mı oyun mu: **Uygulama**
 - Ücretsiz mi ücretli mi: **Ücretsiz**. Bu seçim sonradan ücretliye çevrilemez.
