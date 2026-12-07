@@ -131,16 +131,32 @@ fun ExamListScreen(onMakeTarget: () -> Unit = {}) {
     val visible = byStatus.filter { category == null || it.category == category }
     val grouped = visible.groupBy { YearMonth.from(it.firstExamDate) }
 
-    val hero = catalog.exams
-        .filter { it.id in favs }
-        .mapNotNull { exam -> ExamStatus.nextEvent(exam, today)?.let { exam to it } }
-        .minByOrNull { it.second.date }
+    // Üstteki kart: kullanıcının kendi eklediği hedef sınav. Biz seçmiyoruz.
+    val study by StudyStore.flow(context).collectAsStateWithLifecycle()
+    val target = catalog.exams.firstOrNull { it.id == study?.targetId }
+    val hero = target?.let { t -> ExamStatus.nextEvent(t, today)?.let { t to it } }
+    var pickingTarget by remember { mutableStateOf(false) }
+    if (pickingTarget) {
+        ExamPickerDialog(
+            title = "Hedef sınavını seç",
+            exams = catalog.exams.filterNot { ExamStatus.isPast(it, today) },
+            favorites = favs,
+            single = true,
+            onDismiss = { pickingTarget = false },
+            onConfirm = { ids ->
+                val id = ids.first()
+                StudyStore.setTarget(context, id)
+                if (id !in favs) Favorites.toggle(context, id)
+                pickingTarget = false
+            },
+        )
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
         contentPadding = PaddingValues(bottom = 32.dp),
     ) {
-        item(key = "header") { Header(today, hero) }
+        item(key = "header") { Header(today, hero, onAddTarget = { pickingTarget = true }) }
         item(key = "search") {
             OutlinedTextField(
                 value = query,
@@ -236,7 +252,7 @@ fun ExamListScreen(onMakeTarget: () -> Unit = {}) {
 private val TR = Locale.forLanguageTag("tr-TR")
 
 @Composable
-private fun Header(today: LocalDate, hero: Pair<Exam, NextEvent>?) {
+private fun Header(today: LocalDate, hero: Pair<Exam, NextEvent>?, onAddTarget: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Box(
         Modifier
@@ -260,19 +276,30 @@ private fun Header(today: LocalDate, hero: Pair<Exam, NextEvent>?) {
                     .clip(RoundedCornerShape(24.dp))
                     .background(Color.White.copy(alpha = 0.16f))
                     .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(24.dp))
+                    .clickable(onClick = onAddTarget)
                     .padding(18.dp),
             ) {
                 if (hero == null) {
-                    Text(
-                        "Bir sınavı ☆ ile takip et, burada sıradaki tarihe geri sayım görünsün.",
-                        color = Color.White,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier.size(52.dp).clip(CircleShape).background(Color.White),
+                            contentAlignment = Alignment.Center,
+                        ) { Text("＋", color = Color(0xFF4F46E5), fontSize = 28.sp, fontWeight = FontWeight.Black) }
+                        Spacer(Modifier.width(14.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Hedef sınav ekle", color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(
+                                "Hazırlandığın sınavı seç; geri sayım burada, plan Çalışmalarım'da.",
+                                color = Color.White.copy(alpha = 0.85f),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                    }
                 } else {
                     val (exam, event) = hero
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("SIRADAKİ", color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.5.sp)
+                            Text("🎯 HEDEFİM · değiştirmek için dokun", color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp)
                             Text(exam.name, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Spacer(Modifier.height(4.dp))
                             Text("${event.label} · ${event.date.tr()}", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall)
@@ -304,6 +331,7 @@ private fun SectionTitle(text: String) {
         text,
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.padding(start = 20.dp, bottom = 8.dp),
     )
 }
@@ -325,7 +353,7 @@ private fun CategoryTile(emoji: String, label: String, count: Int, color: Color,
             contentAlignment = Alignment.Center,
         ) { Text(emoji, fontSize = 22.sp) }
         Spacer(Modifier.height(6.dp))
-        Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+        Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
         Text("$count", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
