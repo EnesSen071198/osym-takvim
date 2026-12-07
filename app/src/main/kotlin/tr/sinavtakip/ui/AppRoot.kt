@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -73,13 +72,20 @@ private val TABS = listOf(
 
 const val TAB_STUDY = 2
 
+/** Menünün içerikle çakışan yüksekliği (çubuk + alt boşluk). */
+private val BAR_HEIGHT = 80.dp
+
 @Composable
 fun AppRoot(initialTab: Int = 0) {
     var tab by rememberSaveable { mutableIntStateOf(initialTab.coerceIn(0, TABS.lastIndex)) }
-    Scaffold(
-        bottomBar = { BottomBar(selected = tab, onSelect = { tab = it }) },
-    ) { padding ->
-        Box(Modifier.fillMaxSize().padding(bottom = padding.calculateBottomPadding())) {
+    // İçerik menünün arkasına kadar uzanır; menü üstte yüzer, arada boşluk kalmaz.
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .navigationBarsPadding()
+                .padding(bottom = BAR_HEIGHT),
+        ) {
             when (tab) {
                 0 -> ExamListScreen(onMakeTarget = { tab = TAB_STUDY })
                 1 -> MockScreen()
@@ -87,6 +93,9 @@ fun AppRoot(initialTab: Int = 0) {
                 3 -> ScoreScreen()
                 else -> FocusScreen()
             }
+        }
+        Box(Modifier.align(Alignment.BottomCenter)) {
+            BottomBar(selected = tab, onSelect = { tab = it })
         }
     }
 }
