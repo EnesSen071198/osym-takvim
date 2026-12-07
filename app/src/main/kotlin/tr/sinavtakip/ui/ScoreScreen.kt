@@ -61,22 +61,11 @@ fun ScoreScreen() {
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .background(Brush.linearGradient(listOf(Color(0xFF4F46E5), Color(0xFF7C3AED), Color(0xFFDB2777))))
-                    .statusBarsPadding()
-                    .padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 22.dp),
-            ) {
-                Column {
-                    Text("Puan hesapla", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Black)
-                    Text(
-                        "Sınavını seç, doğru ve yanlışlarını yaz. Netin ve tahmini puanın anında çıkar.",
-                        color = Color.White.copy(alpha = 0.85f),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
+            ScreenHeader(
+                title = "Puan hesapla",
+                subtitle = "Sınavını seç, doğru ve yanlışlarını yaz. Netin ve tahmini puanın anında çıkar.",
+                colors = listOf(Brand.pink, Brand.violet),
+            )
         }
         item {
             LazyRow(

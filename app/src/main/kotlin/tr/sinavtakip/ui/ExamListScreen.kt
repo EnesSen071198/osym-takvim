@@ -87,6 +87,7 @@ import tr.sinavtakip.data.ChecklistStore
 import tr.sinavtakip.data.ExamRepository
 import tr.sinavtakip.data.Favorites
 import tr.sinavtakip.data.StudyStore
+import tr.sinavtakip.widget.WidgetPinner
 import tr.sinavtakip.widget.refreshAllWidgets
 import java.time.LocalDate
 import java.time.YearMonth
@@ -466,6 +467,14 @@ private fun ExamCard(
                     if (!past) CalendarButton(exam, today)
                     if (!past) FilledTonalButton(onClick = onMakeTarget) { Text("🎯 Hedef yap") }
                     if (!past) OutlinedButton(onClick = { showChecklist = true }) { Text("✓ Sınav günü listesi") }
+                    if (!past) OutlinedButton(onClick = {
+                        val ok = WidgetPinner.pin(context, WidgetPinner.Kind.COUNTDOWN, setOf(exam.id))
+                        android.widget.Toast.makeText(
+                            context,
+                            if (ok) "Açılan pencerede \"Ekle\"ye bas." else "Ana ekranda uzun bas > Widget'lar > Sınav Takip",
+                            android.widget.Toast.LENGTH_LONG,
+                        ).show()
+                    }) { Text("📱 Widget'a ekle") }
                 }
             }
             Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.Center) {

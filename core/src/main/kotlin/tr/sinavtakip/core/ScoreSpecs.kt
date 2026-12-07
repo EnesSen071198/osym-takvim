@@ -66,6 +66,38 @@ private val KPSS_P3: (List<Double>, List<Int>) -> List<ScoreLine> = { n, _ ->
     listOf(ScoreLine("Yaklaşık P3", text, exact = false))
 }
 
+/** EKPSS için önceki yıllara dayanan kaba net → puan aralıkları (60 soru üzerinden). */
+private val EKPSS_TABLE = listOf(
+    30.0 to (60.0 to 70.0),
+    42.5 to (75.0 to 85.0),
+    50.0 to (88.0 to 95.0),
+    60.0 to (97.0 to 100.0),
+)
+
+internal fun ekpssEstimate(net: Double): Pair<Double, Double>? {
+    if (net < EKPSS_TABLE.first().first) return null
+    val i = EKPSS_TABLE.indexOfLast { it.first <= net }.coerceAtMost(EKPSS_TABLE.lastIndex - 1)
+    val (x0, r0) = EKPSS_TABLE[i]
+    val (x1, r1) = EKPSS_TABLE[i + 1]
+    val t = ((net - x0) / (x1 - x0)).coerceIn(0.0, 1.0)
+    return (r0.first + t * (r1.first - r0.first)) to (r0.second + t * (r1.second - r0.second))
+}
+
+private val EKPSS_SCORE: (List<Double>, List<Int>) -> List<ScoreLine> = { n, _ ->
+    val gy = n[0] + n[1]
+    val total = n.sum()
+    val est = ekpssEstimate(total)
+    listOf(
+        ScoreLine("Genel Yetenek neti", "${gy.f2()} / 30", exact = true),
+        ScoreLine("Genel Kültür neti", "${n[2].f2()} / 30", exact = true),
+        ScoreLine(
+            "Kaba puan tahmini",
+            if (est == null) "< 60" else "${est.first.toInt()} – ${est.second.toInt()}",
+            exact = false,
+        ),
+    )
+}
+
 object ScoreSpecs {
     val all: List<ScoreSpec> = listOf(
         ScoreSpec(
@@ -92,8 +124,9 @@ object ScoreSpecs {
         ),
         ScoreSpec(
             "ekpss", "EKPSS", Category.EKPSS,
-            listOf(Section("Genel Yetenek", 60), Section("Genel Kültür", 60)), 4,
-            STANDARD_NOTE + " Soru dağılımını sınav kılavuzundan kontrol et.",
+            listOf(Section("Türkçe", 15), Section("Matematik", 15), Section("Genel Kültür", 30)), 4,
+            "EKPSS'de 60 soru var: Genel Yetenek 30 (Türkçe 15, Matematik 15), Genel Kültür 30 (Tarih 10, Vatandaşlık 6, Coğrafya 5, Türk Kültürü 3, Güncel 6). 4 yanlış 1 doğruyu götürür. P1 (ortaöğretim), P2 (önlisans) ve P3 (lisans) aynı sınavdan, adayların ortalamasına göre hesaplanır; buradaki puan önceki yıllara dayanan kaba bir tahmindir.",
+            EKPSS_SCORE,
         ),
         ScoreSpec(
             "tyt", "YKS – TYT", Category.YKS,

@@ -39,4 +39,14 @@ class CategoryScoreTest {
         assertEquals(84.0, hmgs.net(84, 30), 0.001)
         assertTrue(ScoreSpecs.all.map { it.id }.toSet().size == ScoreSpecs.all.size)
     }
+
+    @Test fun ekpssHas60Questions() {
+        val ekpss = ScoreSpecs.all.first { it.id == "ekpss" }
+        assertEquals(60, ekpss.sections.sumOf { it.questions })
+        assertEquals(47.5, ekpss.net(50, 10), 0.001)
+        val lines = ekpss.score(listOf(12.0, 10.0, 20.0), listOf(12, 10, 20))
+        assertEquals("22,00 / 30", lines[0].value)
+        assertEquals("< 60", ekpss.score(listOf(5.0, 5.0, 5.0), listOf(5, 5, 5))[2].value)
+        assertEquals(60.0, ekpssEstimate(30.0)!!.first, 0.001)
+    }
 }

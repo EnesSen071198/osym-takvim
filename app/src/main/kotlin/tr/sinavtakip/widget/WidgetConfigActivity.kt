@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import tr.sinavtakip.core.Exam
 import tr.sinavtakip.core.ExamStatus
@@ -74,6 +75,12 @@ class WidgetConfigActivity : ComponentActivity() {
         val providerClass = AppWidgetManager.getInstance(this)
             .getAppWidgetInfo(appWidgetId)?.provider?.className.orEmpty()
         val single = providerClass.endsWith("CountdownWidgetReceiver")
+
+        // Widget uygulamanın içinden seçilip eklendiyse seçimi tekrar sorma.
+        WidgetSelections.takePending(this)?.let { pending ->
+            lifecycleScope.launch { save(appWidgetId, pending.takeIf { it.isNotEmpty() }, single) }
+            return
+        }
 
         val today = LocalDate.now()
         val exams = ExamRepository.catalog(this).exams.filterNot { ExamStatus.isPast(it, today) }
